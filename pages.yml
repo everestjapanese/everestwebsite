@@ -1,0 +1,12 @@
+content:
+  - name: homepage
+    label: Homepage (HTML source)
+    type: file
+    path: index.html
+    format: code
+    operations:
+      delete: false
+
+settings:
+  content:
+    merge: true
