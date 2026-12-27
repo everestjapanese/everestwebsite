@@ -5,7 +5,10 @@ FILES
 - index.html: public website
 - admin.html: secure admin login and dashboard
 - supabase-config.js: add your Supabase project URL and anon/public key here
-- supabase-setup.sql: database tables and security policies
+- supabase-setup.sql: website database tables and admin-only security policies
+- supabase-webmail.sql: webmail message table and access policy
+- webmail.html: in-panel email reader, sent folder, compose and reply
+- supabase/functions/send-webmail-email/index.ts: secure Resend sending function
 - assets/everest-logo.webp: the logo image you uploaded
 
 IMPORTANT
@@ -47,3 +50,12 @@ SECURITY NOTE
 RLS policies allow public visitors to submit enquiries and read the published website content.
 Only authenticated users can update website content and read enquiries. For a single-owner
 website this is a practical starting point. Keep admin credentials private and use a strong password.
+
+
+IMPORTANT MAIL NOTE
+-------------------
+Cloudflare Email Routing forwards incoming mail to everestwaling@gmail.com. The built-in webmail page currently displays messages stored in the Supabase emails table and sends through the Resend Edge Function. Forwarded Gmail inbox messages are NOT automatically synchronized into that table. To read all incoming Gmail messages inside this website panel, configure Google Gmail API OAuth and a secure Gmail sync service. Do not put Google client secrets or Resend/Supabase service-role keys in frontend files.
+
+ADMIN ACCESS
+------------
+The current website and webmail admin allowlist uses everestwaling@gmail.com. Apply the updated SQL files in Supabase SQL Editor and redeploy the send-webmail-email Edge Function after code changes. The Edge Function requires RESEND_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY as Supabase secrets.
