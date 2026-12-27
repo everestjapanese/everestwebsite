@@ -72,6 +72,7 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
     if(c.logo_url){
       document.querySelectorAll('.brand img,.footLogo').forEach(img=>img.src=c.logo_url);
     }
+    if(c.about_image_url){const img=document.querySelector("#about .logoPanel img");if(img)img.src=c.about_image_url;}
     if(c.email){
       document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+c.email;a.textContent=c.email;});
     }
