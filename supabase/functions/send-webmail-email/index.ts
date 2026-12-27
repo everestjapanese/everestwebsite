@@ -2,15 +2,17 @@
 // Required secrets: RESEND_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY,
 // SUPABASE_SERVICE_ROLE_KEY. Deploy with JWT verification enabled.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const cors = {
-  "Access-Control-Allow-Origin": "https://www.everestjapanese.com.np",
+const allowedOrigins = new Set(["https://everestjapanese.com.np", "https://www.everestjapanese.com.np", "https://mail.everestjapanese.com.np"]);
+const corsFor = (origin: string | null) => ({
+  "Access-Control-Allow-Origin": origin && allowedOrigins.has(origin) ? origin : "https://everestjapanese.com.np",
+  "Vary": "Origin",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+});
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsFor(req.headers.get("Origin")) });
   const json = (data: unknown, status = 200) =>
-    new Response(JSON.stringify(data), { status, headers: { ...cors, "Content-Type": "application/json" } });
+    new Response(JSON.stringify(data), { status, headers: { ...corsFor(req.headers.get("Origin")), "Content-Type": "application/json" } });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   try {
     const authHeader = req.headers.get("Authorization");
