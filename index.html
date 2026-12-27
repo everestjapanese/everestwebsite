@@ -70,7 +70,7 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
     if(c.map_url){const link=document.getElementById('mapLink');if(link)link.href=c.map_url;}
     if(c.map_embed_url){const frame=document.getElementById('mapFrame');if(frame)frame.src=c.map_embed_url;}
     if(c.logo_url){
-      document.querySelectorAll('.brand img,.footLogo,.logoPanel img').forEach(img=>img.src=c.logo_url);
+      document.querySelectorAll('.brand img,.footLogo').forEach(img=>img.src=c.logo_url);
     }
     if(c.email){
       document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+c.email;a.textContent=c.email;});
