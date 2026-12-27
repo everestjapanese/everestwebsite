@@ -1,116 +1,213 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Everest Webmail</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#202b3c}
-header{background:#142b4a;color:white;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0}
-main{display:flex;min-height:calc(100vh - 65px)}
-aside{width:220px;background:white;padding:20px;border-right:1px solid #ddd}
-aside button{display:block;width:100%;padding:13px;margin:7px 0;border:0;background:#f1f4f9;text-align:left;border-radius:7px;cursor:pointer}
-aside button:hover{background:#dceaff}
-.content{flex:1;padding:25px;min-width:0}
-.card{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 10px #0000000a}
-input,textarea{width:100%;padding:12px;border:1px solid #d5dce5;border-radius:7px;margin:8px 0;font:inherit}
-textarea{min-height:150px;resize:vertical}
-.primary{background:#1769d2;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer}
-.email{padding:15px;border-bottom:1px solid #eee;cursor:pointer}
-.email:hover{background:#f3f7ff}
-.muted{color:#718096;font-size:13px}
-#compose,#reader{display:none}
-@media(max-width:650px){
-main{display:block}
-aside{width:100%;display:flex;overflow:auto;padding:8px}
-aside button{min-width:100px;text-align:center}
-.content{padding:12px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Everest Webmail</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+    .wrap{max-width:1050px;margin:35px auto;padding:16px}
+    .panel{background:white;border-radius:14px;padding:22px;box-shadow:0 4px 20px #0001}
+    h2{margin-top:0}
+    input,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+    button{background:#174ea6;color:white;border:0;cursor:pointer;font-weight:bold}
+    button.secondary{background:#e8eef8;color:#174ea6}
+    .hidden{display:none}
+    .layout{display:grid;grid-template-columns:190px 1fr;gap:16px}
+    .mail{padding:13px;border-bottom:1px solid #e2e8f0;cursor:pointer}
+    .mail:hover{background:#f8fafc}
+    .muted{color:#64748b;font-size:13px}
+    #message{color:#b42318;white-space:pre-wrap}
+    @media(max-width:650px){.layout{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
-<header>
-<h2>🏔 Everest Webmail</h2>
-<span>info@everestjapanese.com.np</span>
-</header>
+<div class="wrap">
+  <section id="login" class="panel">
+    <h2>Everest Webmail</h2>
+    <p class="muted">Sign in to your official email account.</p>
+    <form id="loginForm">
+      <input id="email" type="email" value="info@everestjapanese.com.np" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="message"></p>
+  </section>
 
-<main>
-<aside>
-<button onclick="showBox('inbox')">📥 Inbox</button>
-<button onclick="showBox('sent')">📤 Sent</button>
-<button onclick="compose()">✉️ Compose</button>
-</aside>
+  <section id="app" class="panel hidden">
+    <h2>Everest Webmail</h2>
+    <p id="account" class="muted"></p>
+    <div class="layout">
+      <nav>
+        <button class="secondary" onclick="loadFolder('inbox')">Inbox</button>
+        <button class="secondary" onclick="loadFolder('sent')">Sent</button>
+        <button class="secondary" onclick="showCompose()">Compose</button>
+        <button onclick="logout()">Logout</button>
+      </nav>
+      <main>
+        <div id="list">
+          <h3 id="folderTitle">Inbox</h3>
+          <button class="secondary" onclick="loadFolder(currentFolder)">Refresh</button>
+          <div id="emails"></div>
+        </div>
 
-<section class="content">
-<div class="card" id="inbox">
-<h2>Inbox</h2>
-<p class="muted">Your incoming emails will appear here.</p>
-<div id="inboxList">No emails connected yet.</div>
+        <div id="reader" class="hidden">
+          <button class="secondary" onclick="backToList()">← Back</button>
+          <h3 id="readSubject"></h3>
+          <p id="readFrom" class="muted"></p>
+          <hr>
+          <p id="readBody" style="white-space:pre-wrap"></p>
+          <button onclick="replyCurrent()">Reply</button>
+        </div>
+
+        <div id="composer" class="hidden">
+          <h3>Compose email</h3>
+          <input id="to" type="email" placeholder="To" required>
+          <input id="subject" placeholder="Subject" required>
+          <textarea id="body" rows="10" placeholder="Write your message..." required></textarea>
+          <button onclick="sendEmail()">Send email</button>
+          <button class="secondary" onclick="backToList()">Cancel</button>
+          <p id="sendStatus"></p>
+        </div>
+      </main>
+    </div>
+  </section>
 </div>
-
-<div class="card" id="sent" style="display:none">
-<h2>Sent Emails</h2>
-<div id="sentList">No sent emails yet.</div>
-</div>
-
-<div class="card" id="compose">
-<h2>New Message</h2>
-<form id="emailForm">
-<label>From</label>
-<input value="info@everestjapanese.com.np" readonly>
-<label>To</label>
-<input id="to" type="email" placeholder="Recipient email" required>
-<label>Subject</label>
-<input id="subject" placeholder="Subject" required>
-<label>Message</label>
-<textarea id="body" placeholder="Write your message..." required></textarea>
-<button class="primary" type="submit">Send Email</button>
-<button type="button" onclick="showBox('inbox')">Cancel</button>
-</form>
-<p id="status" class="muted"></p>
-</div>
-
-<div class="card" id="reader" style="display:none">
-<h2 id="readSubject"></h2>
-<p id="readFrom"></p>
-<p id="readBody"></p>
-<button class="primary" onclick="compose()">Reply / Compose</button>
-</div>
-</section>
-</main>
 
 <script>
-function showBox(name){
-['inbox','sent','compose','reader'].forEach(id=>{
-document.getElementById(id).style.display=id===name?'block':'none';
+const SUPABASE_URL = "https://uoqazzvmkorimnqrsxrh.supabase.co";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const ADMIN_EMAIL = "info@everestjapanese.com.np";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentFolder = "inbox";
+let currentMail = null;
+
+function show(id) {
+  ["login","app"].forEach(x => document.getElementById(x).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+function status(msg) {
+  document.getElementById("message").textContent = msg;
+}
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  status("Signing in...");
+  const {data,error} = await db.auth.signInWithPassword({
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value
+  });
+  if(error){status(error.message);return;}
+  if(data.user.email.toLowerCase() !== ADMIN_EMAIL){
+    await db.auth.signOut();
+    status("This account is not authorized.");
+    return;
+  }
+  await openApp(data.user);
 });
+
+async function openApp(user) {
+  document.getElementById("account").textContent = "Signed in as " + user.email;
+  show("app");
+  await loadFolder("inbox");
 }
-function compose(){showBox('compose')}
-function renderEmails(){
-const inbox=JSON.parse(localStorage.getItem('everestInbox')||'[]');
-const sent=JSON.parse(localStorage.getItem('everestSent')||'[]');
-document.getElementById('inboxList').innerHTML=inbox.length?inbox.map((e,i)=>`<div class="email" onclick="readEmail(${i})"><b>${escapeHTML(e.subject)}</b><p class="muted">${escapeHTML(e.from)}</p></div>`).join(''):'No emails connected yet.';
-document.getElementById('sentList').innerHTML=sent.length?sent.map(e=>`<div class="email"><b>${escapeHTML(e.subject)}</b><p class="muted">To: ${escapeHTML(e.to)}</p></div>`).join(''):'No sent emails yet.';
+
+async function loadFolder(folder) {
+  currentFolder = folder;
+  document.getElementById("list").classList.remove("hidden");
+  document.getElementById("reader").classList.add("hidden");
+  document.getElementById("composer").classList.add("hidden");
+  document.getElementById("folderTitle").textContent =
+    folder === "inbox" ? "Inbox" : "Sent";
+  const area = document.getElementById("emails");
+  area.textContent = "Loading...";
+  const {data,error} = await db.from("emails")
+    .select("*").eq("folder",folder)
+    .order("received_at",{ascending:false});
+  if(error){area.textContent = "Error: " + error.message;return;}
+  area.innerHTML = "";
+  if(!data || !data.length){area.textContent = "No emails found.";return;}
+  data.forEach(mail => {
+    const item = document.createElement("div");
+    item.className = "mail";
+    const who = folder === "inbox" ? mail.from_email : mail.to_email;
+    const title = document.createElement("strong");
+    title.textContent = mail.subject || "(No subject)";
+    const detail = document.createElement("div");
+    detail.className = "muted";
+    detail.textContent = (who || "") + " · " +
+      new Date(mail.received_at).toLocaleString();
+    item.append(title,detail);
+    item.onclick = () => readMail(mail);
+    area.appendChild(item);
+  });
 }
-function escapeHTML(s){
-return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function readMail(mail) {
+  currentMail = mail;
+  document.getElementById("list").classList.add("hidden");
+  document.getElementById("reader").classList.remove("hidden");
+  document.getElementById("composer").classList.add("hidden");
+  document.getElementById("readSubject").textContent = mail.subject || "(No subject)";
+  document.getElementById("readFrom").textContent =
+    "From: " + (mail.from_email || "") + " | To: " + (mail.to_email || "");
+  document.getElementById("readBody").textContent = mail.body || "";
 }
-function readEmail(i){
-const e=JSON.parse(localStorage.getItem('everestInbox')||'[]')[i];
-if(!e)return;
-document.getElementById('readSubject').textContent=e.subject;
-document.getElementById('readFrom').textContent=e.from;
-document.getElementById('readBody').textContent=e.body;
-showBox('reader');
+
+function showCompose() {
+  document.getElementById("list").classList.add("hidden");
+  document.getElementById("reader").classList.add("hidden");
+  document.getElementById("composer").classList.remove("hidden");
+  document.getElementById("to").value = "";
+  document.getElementById("subject").value = "";
+  document.getElementById("body").value = "";
+  document.getElementById("sendStatus").textContent = "";
 }
-document.getElementById('emailForm').addEventListener('submit',async e=>{
-e.preventDefault();
-document.getElementById('status').textContent='Email sending is not connected yet. Please connect the secure email API.';
+
+function replyCurrent() {
+  if(!currentMail) return;
+  showCompose();
+  document.getElementById("to").value = currentMail.from_email || "";
+  document.getElementById("subject").value =
+    (currentMail.subject || "").startsWith("Re:") ?
+    currentMail.subject : "Re: " + (currentMail.subject || "");
+}
+
+function backToList() {
+  document.getElementById("reader").classList.add("hidden");
+  document.getElementById("composer").classList.add("hidden");
+  document.getElementById("list").classList.remove("hidden");
+}
+
+async function sendEmail() {
+  const to = document.getElementById("to").value.trim();
+  const subject = document.getElementById("subject").value.trim();
+  const body = document.getElementById("body").value.trim();
+  const out = document.getElementById("sendStatus");
+  if(!to || !subject || !body){out.textContent="Fill in all fields.";return;}
+  out.textContent = "Sending...";
+  const {data,error} = await db.functions.invoke("send-webmail-email", {
+    body:{to,subject,body}
+  });
+  if(error){out.textContent="Send failed: " + error.message;return;}
+  out.textContent = "Email sent.";
+  await loadFolder("sent");
+}
+
+async function logout() {
+  await db.auth.signOut();
+  show("login");
+  status("You have signed out.");
+}
+
+db.auth.getSession().then(async ({data}) => {
+  const user = data.session?.user;
+  if(user && user.email.toLowerCase() === ADMIN_EMAIL) await openApp(user);
+  else if(user) await db.auth.signOut();
 });
-renderEmails();
 </script>
 </body>
 </html>
