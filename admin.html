@@ -40,7 +40,7 @@ $("heroImageFile").addEventListener("change",()=>{const f=$("heroImageFile").fil
 $("uploadHeroImage").onclick=async()=>{
   const f=$("heroImageFile").files[0];
   if(!f){$("heroImageStatus").textContent="Please choose a hero image first.";return;}
-  if(!/^image\\/(png|jpeg|webp)$/.test(f.type)){$("heroImageStatus").textContent="Please upload PNG, JPG or WebP.";return;}
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type)){$("heroImageStatus").textContent="Please upload PNG, JPG or WebP.";return;}
   if(f.size>8*1024*1024){$("heroImageStatus").textContent="Image is too large. Maximum file size is 8 MB.";return;}
   $("uploadHeroImage").disabled=true;$("heroImageStatus").textContent="Uploading image...";
   try{
