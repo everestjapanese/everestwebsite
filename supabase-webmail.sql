@@ -13,5 +13,5 @@ alter table public.emails enable row level security;
 drop policy if exists "Everest admin can read webmail" on public.emails;
 create policy "Everest admin can read webmail"
 on public.emails for select to authenticated
-using (lower(coalesce(auth.jwt()->>'email','')) = 'info@everestjapanese.com.np');
+using (lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
 -- Sending is performed by the Edge Function using the service role key.
