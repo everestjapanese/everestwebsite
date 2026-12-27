@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
     const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const userClient = createClient(url, anon, { global: { headers: { Authorization: authHeader } } });
     const { data: { user }, error: authError } = await userClient.auth.getUser();
-    if (authError || !user || user.email?.toLowerCase() !== "info@everestjapanese.com.np") {
+    if (authError || !user || user.email?.toLowerCase() !== "everestwaling@gmail.com") {
       return json({ error: "Unauthorized account" }, 403);
     }
     const { to, subject, body } = await req.json();
