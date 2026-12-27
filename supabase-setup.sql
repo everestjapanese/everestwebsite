@@ -8,9 +8,9 @@ alter table public.site_content enable row level security;
 drop policy if exists "Public can read website content" on public.site_content;
 create policy "Public can read website content" on public.site_content for select to anon, authenticated using (true);
 drop policy if exists "Signed-in admins can insert website content" on public.site_content;
-create policy "Signed-in admins can insert website content" on public.site_content for insert to authenticated with check (true);
+create policy "Signed-in admins can insert website content" on public.site_content for insert to authenticated with check (lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
 drop policy if exists "Signed-in admins can update website content" on public.site_content;
-create policy "Signed-in admins can update website content" on public.site_content for update to authenticated using (true) with check (true);
+create policy "Signed-in admins can update website content" on public.site_content for update to authenticated using (lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com') with check (lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
 insert into public.site_content (id, content) values (1, '{}'::jsonb) on conflict (id) do nothing;
 
 create table if not exists public.enquiries (
@@ -26,7 +26,7 @@ alter table public.enquiries enable row level security;
 drop policy if exists "Anyone can submit an enquiry" on public.enquiries;
 create policy "Anyone can submit an enquiry" on public.enquiries for insert to anon, authenticated with check (true);
 drop policy if exists "Signed-in admins can read enquiries" on public.enquiries;
-create policy "Signed-in admins can read enquiries" on public.enquiries for select to authenticated using (true);
+create policy "Signed-in admins can read enquiries" on public.enquiries for select to authenticated using (lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
 
 -- Create a PUBLIC bucket called site-assets in Storage (Dashboard > Storage).
 -- Then run the following policies to let admins upload and the public view logos:
