@@ -73,6 +73,14 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
       document.querySelectorAll('.brand img,.footLogo').forEach(img=>img.src=c.logo_url);
     }
     if(c.about_image_url){const img=document.querySelector("#about .logoPanel img");if(img)img.src=c.about_image_url;}
+    if(c.hero_image_url){
+      const heroPhoto=document.querySelector(".hero .photo");
+      if(heroPhoto){
+        heroPhoto.style.backgroundImage='linear-gradient(0deg,rgba(25,26,64,.45),transparent 55%),url("'+String(c.hero_image_url).replace(/["\\\\]/g,'')+'")';
+        heroPhoto.style.backgroundPosition='center';
+        heroPhoto.style.backgroundSize='cover';
+      }
+    }
     if(c.email){
       document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+c.email;a.textContent=c.email;});
     }
