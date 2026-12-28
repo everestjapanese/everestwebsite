@@ -61,8 +61,33 @@ async function buildMissingContentFields(){
 function fillEditor(){document.querySelectorAll("[data-content-key]").forEach(el=>{const k=el.dataset.contentKey;el.value=content[k]??defaults[k]??"";});["hero_eyebrow","hero_description","about_heading","about_description","courses_heading","cta_heading","contact_heading"].forEach(k=>{if($(k))$(k).value=content[k]||defaults[k]||"";});$("emailSetting").value=content.email||defaults.email;$("phone1").value=content.phone1||defaults.phone1;$("phone2").value=content.phone2||defaults.phone2;$("address").value=content.address||defaults.address;["map_url","map_embed_url","youtube_url","tiktok_url","instagram_url","facebook_url","whatsapp_url"].forEach(k=>$(k).value=content[k]||"");$("jsonEditor").value=JSON.stringify(content,null,2);$("logoPreview").src=content.logo_url||"assets/everest-logo.webp";$("aboutImagePreview").src=content.about_image_url||"assets/about-everest-logo.webp";}
 async function loadContent(){await buildMissingContentFields();const {data,error}=await sb.from("site_content").select("content").eq("id",1).maybeSingle();if(error){$("saveStatus").textContent=error.message;return;}content={...defaults,...(data?.content||{})};fillEditor();}
 async function session(){const {data}=await sb.auth.getSession();if(data.session){if(data.session.user.email?.toLowerCase()!==ADMIN_EMAIL){await sb.auth.signOut();$("loginStatus").textContent="This account is not authorized for the Everest admin panel.";return;}$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");await loadContent();}}
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginStatus").textContent="Signing in...";const {error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});$("loginStatus").textContent=error?error.message:"";if(!error)await let activeEditStep=1;function showEditStep(step){activeEditStep=Math.max(1,Math.min(4,step));document.querySelectorAll("[data-edit-step]").forEach(section=>section.classList.toggle("hidden",Number(section.dataset.editStep)!==activeEditStep));document.querySelectorAll("[data-go-step]").forEach(button=>{const active=Number(button.dataset.goStep)===activeEditStep;button.classList.toggle("active",active);button.setAttribute("aria-current",active?"step":"false");});$("prevStep").disabled=activeEditStep===1;$("nextStep").textContent=activeEditStep===4?"Finish":"Next Step →";$("stepLabel").textContent="Step "+activeEditStep+" of 4";$("stepProgress").style.width=(activeEditStep*25)+"%;"}document.querySelectorAll("[data-go-step]").forEach(button=>button.addEventListener("click",()=>showEditStep(Number(button.dataset.goStep))));$("prevStep").addEventListener("click",()=>showEditStep(activeEditStep-1));$("nextStep").addEventListener("click",()=>showEditStep(activeEditStep===4?1:activeEditStep+1));showEditStep(1);
-session();});
+let activeEditStep=1;
+function showEditStep(step){
+  activeEditStep=Math.max(1,Math.min(4,step));
+  document.querySelectorAll("[data-edit-step]").forEach(section=>section.classList.toggle("hidden",Number(section.dataset.editStep)!==activeEditStep));
+  document.querySelectorAll("[data-go-step]").forEach(button=>{
+    const active=Number(button.dataset.goStep)===activeEditStep;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-current",active?"step":"false");
+  });
+  $("prevStep").disabled=activeEditStep===1;
+  $("nextStep").textContent=activeEditStep===4?"Finish":"Next Step →";
+  $("stepLabel").textContent="Step "+activeEditStep+" of 4";
+  $("stepProgress").style.width=(activeEditStep*25)+"%";
+}
+document.querySelectorAll("[data-go-step]").forEach(button=>button.addEventListener("click",()=>showEditStep(Number(button.dataset.goStep))));
+$("prevStep").addEventListener("click",()=>showEditStep(activeEditStep-1));
+$("nextStep").addEventListener("click",()=>showEditStep(activeEditStep===4?1:activeEditStep+1));
+showEditStep(1);
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  $("loginStatus").textContent="Signing in...";
+  const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error){$("loginStatus").textContent=error.message;return;}
+  $("loginStatus").textContent="";
+  await session();
+});
+session();
 $("logout").onclick=async()=>{await sb.auth.signOut();location.reload();};
 $("saveContent").onclick=async()=>{try{let advanced=JSON.parse($("jsonEditor").value);const allFields={};document.querySelectorAll("[data-content-key]").forEach(el=>allFields[el.dataset.contentKey]=el.value);content={...advanced,...allFields,hero_eyebrow:$("hero_eyebrow").value,hero_description:$("hero_description").value,about_heading:$("about_heading").value,about_description:$("about_description").value,courses_heading:$("courses_heading").value,cta_heading:$("cta_heading").value,contact_heading:$("contact_heading").value,email:$("emailSetting").value,phone1:$("phone1").value,phone2:$("phone2").value,address:$("address").value,map_url:$("map_url").value,map_embed_url:$("map_embed_url").value,youtube_url:$("youtube_url").value,tiktok_url:$("tiktok_url").value,instagram_url:$("instagram_url").value,facebook_url:$("facebook_url").value,whatsapp_url:$("whatsapp_url").value};const {error}=await sb.from("site_content").upsert({id:1,content,updated_at:new Date().toISOString()});$("saveStatus").textContent=error?error.message:"Saved successfully. Refresh your website to see changes.";if(!error)fillEditor();}catch(e){$("saveStatus").textContent="Invalid JSON: "+e.message;}};
 $("uploadLogo").onclick=async()=>{const f=$("logoFile").files[0];if(!f){$("logoStatus").textContent="Please choose a logo file.";return;}const ext=f.name.split(".").pop().toLowerCase();const path="institute-logo-"+Date.now()+"."+ext;const {error}=await sb.storage.from("site-assets").upload(path,f,{upsert:true,contentType:f.type});if(error){$("logoStatus").textContent=error.message+" (Check that the public site-assets bucket exists.)";return;}const {data}=sb.storage.from("site-assets").getPublicUrl(path);content.logo_url=data.publicUrl;const {error:e2}=await sb.from("site_content").upsert({id:1,content,updated_at:new Date().toISOString()});$("logoStatus").textContent=e2?e2.message:"Logo uploaded and saved.";fillEditor();};
