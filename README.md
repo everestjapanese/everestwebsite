@@ -31,25 +31,22 @@ SETUP IN NEPALI (सजिलो तरिका)
 ८. SQL फाइलको Storage policy हरू पनि SQL Editor बाट चलाउनुहोस् (यदि पहिलो पटकको SQL run मा bucket नबनेको भए bucket बनाएपछि पुनः चलाउन सक्नुहुन्छ)।
 ९. index.html, admin.html, supabase-config.js र assets folder लाई एउटै website root मा राख्नुहोस्।
 १०. GitHub repository मा यी सबै फाइल upload/commit गर्नुहोस्। GitHub Pages मा site publish गर्नुहोस्।
-११. वेबसाइटको तल Admin link वा आफ्नो domain/admin.html बाट login गर्नुहोस्।
+११. आफ्नो domain/admin.html बाट login गर्नुहोस्। Admin link सार्वजनिक footer मा देखाइँदैन।
 
 ADMIN PANEL
-- Contact email, office phone, mobile, address update गर्न सकिन्छ।
-- मुख्य website headings र description update गर्न सकिन्छ।
-- Advanced JSON editor मा थप website text keys राख्न सकिन्छ।
-- नयाँ logo upload गर्न सकिन्छ (site-assets bucket आवश्यक)।
+- Contact email, office phone, mobile, address, map and social links update गर्न सकिन्छ।
+- Homepage मा भएका data-content भएका सबै text fields Admin Panel ले index.html बाट स्वतः पत्ता लगाएर editor मा थप्छ।
+- मुख्य headings, paragraphs, navigation, course descriptions, pathway, process, FAQ, form labels र footer text edit गर्न सकिन्छ।
+- Advanced JSON editor उपलब्ध छ।
+- Header/footer logo र About section image upload गर्न सकिन्छ (site-assets bucket आवश्यक)।
 - विद्यार्थी enquiry हेर्न सकिन्छ।
-- Admin account Supabase Authentication बाट बनाइन्छ; यस वेबसाइटमा default username/password राखिएको छैन।
-
-EDITABLE CONTENT KEYS
-hero_eyebrow, hero_description, about_heading, about_description,
-courses_heading, cta_heading, contact_heading, email, phone1, phone2,
-address, logo_url
+- Webmail panel बाट Supabase मा सुरक्षित गरिएका emails हेर्न र Resend मार्फत पठाउन सकिन्छ।
+- Admin login allowlist: everestwaling@gmail.com। यही email Supabase Auth मा हुनु आवश्यक छ।
 
 SECURITY NOTE
-RLS policies allow public visitors to submit enquiries and read the published website content.
-Only authenticated users can update website content and read enquiries. For a single-owner
-website this is a practical starting point. Keep admin credentials private and use a strong password.
+Public visitors can read published website content and submit enquiries.
+Only everestwaling@gmail.com can update website content, read enquiries, and upload or update site assets.
+The public site-assets bucket allows public image viewing only. Keep admin credentials private and use a strong password.
 
 
 IMPORTANT MAIL NOTE
