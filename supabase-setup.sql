@@ -33,6 +33,6 @@ create policy "Signed-in admins can read enquiries" on public.enquiries for sele
 drop policy if exists "Public can view site assets" on storage.objects;
 create policy "Public can view site assets" on storage.objects for select to anon, authenticated using (bucket_id = 'site-assets');
 drop policy if exists "Signed-in admins can upload site assets" on storage.objects;
-create policy "Signed-in admins can upload site assets" on storage.objects for insert to authenticated with check (bucket_id = 'site-assets');
+create policy "Signed-in admins can upload site assets" on storage.objects for insert to authenticated with check (bucket_id = 'site-assets' and lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
 drop policy if exists "Signed-in admins can update site assets" on storage.objects;
-create policy "Signed-in admins can update site assets" on storage.objects for update to authenticated using (bucket_id = 'site-assets') with check (bucket_id = 'site-assets');
+create policy "Signed-in admins can update site assets" on storage.objects for update to authenticated using (bucket_id = 'site-assets' and lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com') with check (bucket_id = 'site-assets' and lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
