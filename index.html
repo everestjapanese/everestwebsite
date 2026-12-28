@@ -145,7 +145,12 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
       heroImage.alt='Everest Japanese Language Institute hero image';
     }
     if(c.email){
-      document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+c.email;a.textContent=c.email;});
+      document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
+        a.href='mailto:'+c.email;
+        const footerEmail=a.querySelector('[data-content="footer_email_display"]');
+        if(footerEmail){footerEmail.textContent=c.email;}
+        else{a.textContent=c.email;}
+      });
     }
     if(c.phone1){
       const a=document.querySelector('a[href^="tel:"]');
