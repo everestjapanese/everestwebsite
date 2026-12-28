@@ -3,6 +3,42 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" data-content="meta_description" data-content-attr="content" content="Learn Japanese and prepare for study and work opportunities in Japan with Everest Japanese Language Institute, Waling, Nepal.">
+<link rel="canonical" href="https://everestjapanese.com.np/">
+<meta name="theme-color" content="#303b91">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Everest Japanese Language Institute">
+<meta property="og:url" content="https://everestjapanese.com.np/">
+<meta property="og:title" content="Everest Japanese Language Institute | Learn Japanese. Go Further.">
+<meta property="og:description" content="Learn Japanese and prepare for study and work opportunities in Japan with Everest Japanese Language Institute, Waling, Nepal.">
+<meta property="og:image" content="https://everestjapanese.com.np/assets/everest-logo.webp">
+<meta property="og:image:alt" content="Everest Japanese Language Institute logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Everest Japanese Language Institute | Learn Japanese. Go Further.">
+<meta name="twitter:description" content="Learn Japanese and prepare for study and work opportunities in Japan with Everest Japanese Language Institute, Waling, Nepal.">
+<meta name="twitter:image" content="https://everestjapanese.com.np/assets/everest-logo.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Everest Japanese Language Institute",
+  "url": "https://everestjapanese.com.np/",
+  "logo": "https://everestjapanese.com.np/assets/everest-logo.webp",
+  "email": "info@everestjapanese.com.np",
+  "telephone": ["+97763590718", "+9779846012718"],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Waling",
+    "addressRegion": "Gandaki Province",
+    "addressCountry": "NP"
+  },
+  "sameAs": [
+    "https://youtube.com/@everestjapanese",
+    "https://www.tiktok.com/@everestjapanese",
+    "https://www.instagram.com/everestjapanese",
+    "https://www.facebook.com/everestjapanese"
+  ]
+}
+</script>
 <title data-content="page_title">Everest Japanese Language Institute | Learn Japanese. Go Further.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -85,6 +121,16 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
         if(attr) el.setAttribute(attr,v); else el.textContent=v;
       }
     });
+    const pageTitle=document.querySelector('title')?.textContent?.trim();
+    const pageDescription=document.querySelector('meta[name="description"]')?.content?.trim();
+    if(pageTitle){
+      document.querySelector('meta[property="og:title"]')?.setAttribute('content',pageTitle);
+      document.querySelector('meta[name="twitter:title"]')?.setAttribute('content',pageTitle);
+    }
+    if(pageDescription){
+      document.querySelector('meta[property="og:description"]')?.setAttribute('content',pageDescription);
+      document.querySelector('meta[name="twitter:description"]')?.setAttribute('content',pageDescription);
+    }
     if(c.hero_title){const h=document.querySelector('[data-content="hero_title"]');if(h)h.innerHTML=c.hero_title;}
     if(c.office_hours_html){const label=document.querySelector('.contactLine [data-content="office_hours_label"]');const el=label&&label.parentElement.querySelector('small');if(el)el.innerHTML=c.office_hours_html;}
     if(c.map_url){const link=document.getElementById('mapLink');if(link)link.href=c.map_url;}
