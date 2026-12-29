@@ -140,9 +140,24 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   background:#f3a6df;
   box-shadow:0 0 8px #d41491,0 0 14px rgba(255,76,190,.8);
 }
+/* Final headline effect: bounce only; remove typing, zoom, slide and glow */
+.toprow .topHeadline,
+.toprow .topHeadline.isTyping{
+  text-shadow:none!important;
+  transform:none;
+  opacity:1;
+  animation:headlineBounce 1.8s ease-in-out infinite!important;
+  transform-origin:center bottom;
+  will-change:transform;
+}
+.toprow .topHeadline.isTyping::after{content:none!important;display:none!important}
+@keyframes headlineBounce{
+  0%,100%{transform:translateY(0)}
+  45%{transform:translateY(-5px)}
+  65%{transform:translateY(-2px)}
+}
 @media(prefers-reduced-motion:reduce){
-  .toprow .topHeadline,.toprow .topHeadline.isTyping{animation:none;transform:none;opacity:1;text-shadow:0 0 5px rgba(153,82,220,.55)}
-  .toprow .topHeadline.isTyping::after{animation:none}
+  .toprow .topHeadline,.toprow .topHeadline.isTyping{animation:none!important;transform:none;will-change:auto}
 }
 </style>
 </head>
@@ -266,33 +281,5 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   }
 })();
 </script>
-<script>
-(function(){
-  window.animateTopHeadline=function(){
-    const headline=document.querySelector('.toprow .topHeadline');
-    if(!headline)return;
-    const run=window.__headlineTypingRun=(window.__headlineTypingRun||0)+1;
-    const original=headline.textContent.trim();
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      headline.classList.remove('isTyping');
-      headline.textContent=original;
-      return;
-    }
-    headline.textContent='';
-    headline.classList.add('isTyping');
-    let index=0;
-    const typeNext=()=>{
-      if(run!==window.__headlineTypingRun)return;
-      if(index<original.length){
-        headline.textContent+=original.charAt(index++);
-        window.setTimeout(typeNext,72);
-      }else{
-        headline.classList.remove('isTyping');
-      }
-    };
-    window.setTimeout(typeNext,450);
-  };
-  window.animateTopHeadline();
-})();
-</script>
+
 </body></html>
