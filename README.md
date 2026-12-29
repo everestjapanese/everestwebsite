@@ -56,3 +56,21 @@ Cloudflare Email Routing forwards incoming mail to everestwaling@gmail.com. The 
 ADMIN ACCESS
 ------------
 The current website and webmail admin allowlist uses everestwaling@gmail.com. Apply the updated SQL files in Supabase SQL Editor and redeploy the send-webmail-email Edge Function after code changes. The Edge Function requires RESEND_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY as Supabase secrets.
+
+
+## Website enquiry email notifications
+
+The public enquiry form continues to save each enquiry in the Supabase `enquiries` table. It also calls the `notify-enquiry` Supabase Edge Function, which sends a notification to `everestwaling@gmail.com` using Resend. The Resend API key is server-side only and must never be added to `index.html` or `supabase-config.js`.
+
+One-time setup in the Supabase project:
+
+1. Open **Project Settings → Edge Functions → Secrets** and add `RESEND_API_KEY` with the existing verified-domain Resend API key.
+2. Deploy `supabase/functions/notify-enquiry/index.ts` as an Edge Function named **notify-enquiry**. From a local checkout with the Supabase CLI linked to this project, run: `supabase functions deploy notify-enquiry`.
+3. Keep JWT verification enabled. The website invokes the function using the Supabase public anon key; no Gmail password or OAuth secret is exposed to visitors.
+4. Submit one test enquiry from the public website and confirm the notification arrives at `everestwaling@gmail.com`.
+
+If the Edge Function has not yet been deployed or the Resend secret is missing, the enquiry is still saved in Supabase; only the email notification will be unavailable until setup is complete.
+
+## Student Success Stories
+
+The homepage includes three optional student-story slots. They remain hidden until a quote is entered. Sign in to `admin.html`, open **Homepage Text**, and edit the fields beginning with `Stories` / `Story 1` / `Story 2` / `Story 3`. Publish only genuine student feedback with the student's permission; do not add invented names, quotes or outcomes.
