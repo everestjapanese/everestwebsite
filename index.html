@@ -10,19 +10,19 @@
 <meta property="og:url" content="https://everestjapanese.com.np/">
 <meta property="og:title" content="Everest Japanese Language Institute | Learn Japanese. Go Further.">
 <meta property="og:description" content="Learn Japanese and prepare for study, JLPT, JFT-Basic and SSW opportunities with Everest Japanese Language Institute in Waling, Nepal.">
-<meta property="og:image" content="https://everestjapanese.com.np/assets/everest-logo.webp">
+<meta property="og:image" content="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&h=630&q=85">
 <meta property="og:image:alt" content="Everest Japanese Language Institute">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Everest Japanese Language Institute | Learn Japanese. Go Further.">
 <meta name="twitter:description" content="Learn Japanese and prepare for study, JLPT, JFT-Basic and SSW opportunities with Everest Japanese Language Institute in Waling, Nepal.">
-<meta name="twitter:image" content="https://everestjapanese.com.np/assets/everest-logo.webp">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&h=630&q=85">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
   "name": "Everest Japanese Language Institute",
   "url": "https://everestjapanese.com.np/",
-  "logo": "https://everestjapanese.com.np/assets/everest-logo.webp",
+  "logo": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&h=630&q=85",
   "email": "info@everestjapanese.com.np",
   "telephone": ["+97763590718", "+9779846012718"],
   "address": {
@@ -251,6 +251,8 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
     if(heroImage && c.hero_image_url){
       heroImage.src=c.hero_image_url;
       heroImage.alt='Everest Japanese Language Institute hero image';
+      document.querySelector('meta[property="og:image"]')?.setAttribute("content",c.hero_image_url);
+      document.querySelector('meta[name="twitter:image"]')?.setAttribute("content",c.hero_image_url);
     }
     if(c.email){
       document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
