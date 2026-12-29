@@ -74,3 +74,10 @@ If the Edge Function has not yet been deployed or the Resend secret is missing, 
 ## Student Success Stories
 
 The homepage includes three optional student-story slots. They remain hidden until a quote is entered. Sign in to `admin.html`, open **Homepage Text**, and edit the fields beginning with `Stories` / `Story 1` / `Story 2` / `Story 3`. Publish only genuine student feedback with the student's permission; do not add invented names, quotes or outcomes.
+
+
+## Full homepage content editing
+
+The Admin Panel's **Homepage Text** editor discovers every homepage element marked with `data-content` in `index.html` and creates an editable field automatically. This includes headings, paragraphs, course/pathway/process cards, FAQ text, navigation labels, form labels/placeholders/options, footer labels, student stories, image alt text, selected link destinations, and the Google Maps embed URL. Use the **Find any website content** search field to locate a value, edit it, then click **Save website information**. Keep HTML markup in rich-text fields such as the hero title and office-hours HTML only when you understand the markup.
+
+The **Contact & Links** step remains the place to change official email, phone numbers, address, map link and social media URLs. The **Images & Logo** step is used to upload the logo, homepage hero image and About image. Uploaded images require the public Supabase Storage bucket `site-assets`.
