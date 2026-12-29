@@ -3,6 +3,19 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" as="image" href="assets/everest-logo.webp" fetchpriority="high">
+<style id="critical-header-layout">
+/* Keep the header logo at its intended size from the first paint. */
+header.nav{display:flex!important;position:sticky!important;top:0!important;height:86px!important;min-height:86px!important;align-items:center!important;background:#fff!important;z-index:100!important;margin:0!important;padding:0!important}
+header.nav .navinner{width:min(1160px,calc(100% - 44px))!important;height:86px!important;min-height:86px!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important}
+header.nav .brand{display:flex!important;align-items:center!important;flex:0 0 290px!important;width:290px!important;height:70px!important;max-width:38vw!important;overflow:hidden!important}
+header.nav .brand img{display:block!important;width:290px!important;height:70px!important;min-width:290px!important;max-width:100%!important;max-height:70px!important;object-fit:contain!important;object-position:left center!important}
+@media(max-width:680px){
+header.nav{height:72px!important;min-height:72px!important}
+header.nav .navinner{height:72px!important;min-height:72px!important}
+header.nav .brand{flex:0 1 235px!important;width:235px!important;height:58px!important;max-width:70vw!important}
+header.nav .brand img{width:235px!important;min-width:0!important;height:58px!important;max-height:58px!important}
+}
+</style>
 <meta name="description" data-content="meta_description" data-content-attr="content" content="Learn Japanese and prepare for study, JLPT, JFT-Basic and SSW opportunities with Everest Japanese Language Institute in Waling, Nepal.">
 <link rel="canonical" href="https://everestjapanese.com.np/">
 <meta name="theme-color" content="#303b91">
