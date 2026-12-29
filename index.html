@@ -140,21 +140,24 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   background:#f3a6df;
   box-shadow:0 0 8px #d41491,0 0 14px rgba(255,76,190,.8);
 }
-/* Final headline effect: bounce only; remove typing, zoom, slide and glow */
+/* Final headline effect: smooth zoom + soft glow every 2.4 seconds */
 .toprow .topHeadline,
 .toprow .topHeadline.isTyping{
-  text-shadow:none!important;
-  transform:none;
+  text-shadow:0 0 6px rgba(90,115,255,.65),0 0 13px rgba(153,82,220,.55),0 0 19px rgba(235,54,177,.4)!important;
+  transform:scale(1);
   opacity:1;
-  animation:headlineBounce 1.8s ease-in-out infinite!important;
-  transform-origin:center bottom;
-  will-change:transform;
+  animation:headlineSmoothZoom 2.4s ease-in-out infinite,headlineSoftGlow 2.4s ease-in-out infinite!important;
+  transform-origin:left center;
+  will-change:transform,text-shadow;
 }
 .toprow .topHeadline.isTyping::after{content:none!important;display:none!important}
-@keyframes headlineBounce{
-  0%,100%{transform:translateY(0)}
-  45%{transform:translateY(-5px)}
-  65%{transform:translateY(-2px)}
+@keyframes headlineSmoothZoom{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.045)}
+}
+@keyframes headlineSoftGlow{
+  0%,100%{text-shadow:0 0 5px rgba(90,115,255,.55),0 0 11px rgba(153,82,220,.45),0 0 16px rgba(235,54,177,.3)}
+  50%{text-shadow:0 0 9px rgba(115,150,255,.95),0 0 18px rgba(174,94,245,.85),0 0 26px rgba(255,76,190,.7)}
 }
 @media(prefers-reduced-motion:reduce){
   .toprow .topHeadline,.toprow .topHeadline.isTyping{animation:none!important;transform:none;will-change:auto}
