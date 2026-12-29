@@ -139,6 +139,7 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
         if(attr) el.setAttribute(attr,v); else if(["hero_title","hero_note","about_link","office_hours_html"].includes(el.dataset.content)) el.innerHTML=v; else el.textContent=v;
       }
     });
+    if(window.animateTopHeadline) window.animateTopHeadline();
     const pageTitle=document.querySelector('title')?.textContent?.trim();
     const pageDescription=document.querySelector('meta[name="description"]')?.content?.trim();
     if(pageTitle){
@@ -207,23 +208,31 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 </script>
 <script>
 (function(){
-  const headline=document.querySelector('.toprow .topHeadline');
-  if(!headline)return;
-  const original=headline.textContent.trim();
-  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduceMotion){headline.textContent=original;return;}
-  headline.textContent='';
-  headline.classList.add('isTyping');
-  let index=0;
-  const typeNext=()=>{
-    if(index<original.length){
-      headline.textContent+=original.charAt(index++);
-      window.setTimeout(typeNext,72);
-    }else{
+  window.animateTopHeadline=function(){
+    const headline=document.querySelector('.toprow .topHeadline');
+    if(!headline)return;
+    const run=window.__headlineTypingRun=(window.__headlineTypingRun||0)+1;
+    const original=headline.textContent.trim();
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
       headline.classList.remove('isTyping');
+      headline.textContent=original;
+      return;
     }
+    headline.textContent='';
+    headline.classList.add('isTyping');
+    let index=0;
+    const typeNext=()=>{
+      if(run!==window.__headlineTypingRun)return;
+      if(index<original.length){
+        headline.textContent+=original.charAt(index++);
+        window.setTimeout(typeNext,72);
+      }else{
+        headline.classList.remove('isTyping');
+      }
+    };
+    window.setTimeout(typeNext,450);
   };
-  window.setTimeout(typeNext,450);
+  window.animateTopHeadline();
 })();
 </script>
 </body></html>
