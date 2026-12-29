@@ -88,17 +88,17 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 .socialLinks a{width:40px;height:40px;padding:0!important;gap:0!important;justify-content:center}.socialLinks a img{margin:0!important}@media(max-width:680px){.socialLinks{gap:9px!important}.socialLinks a{width:38px;height:38px;padding:0!important}.socialLinks a img{width:19px!important;height:19px!important;flex-basis:19px}}
 
 
-/* Header tagline: zoom animation + theme-matched shining glow; no slide movement */
+/* Header tagline: zoom-in only; no slide or glow */
 .toprow .topHeadline{
   position:relative;
   left:0;
-  text-shadow:0 0 5px rgba(48,59,145,.55),0 0 10px rgba(99,49,143,.38),0 0 15px rgba(212,20,145,.24);
+  text-shadow:none;
   transform-origin:left center;
-  animation:headlineZoom 3s ease-in-out infinite,headerShineGlow 2.8s ease-in-out infinite;
+  animation:headlineZoomIn 1.2s ease-out both;
 }
-@keyframes headerShineGlow{
-  0%,100%{text-shadow:0 0 5px rgba(48,59,145,.48),0 0 10px rgba(99,49,143,.32),0 0 15px rgba(212,20,145,.20)}
-  50%{text-shadow:0 0 8px rgba(48,59,145,.88),0 0 16px rgba(99,49,143,.72),0 0 23px rgba(212,20,145,.52)}
+@keyframes headlineZoomIn{
+  from{transform:scale(.88);opacity:.75}
+  to{transform:scale(1.06);opacity:1}
 }
 .toprow .topHeadline.isTyping::after{
   background:#f3a6df;
