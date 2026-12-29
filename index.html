@@ -216,6 +216,23 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   }
 }
 </style>
+<style id="headline-center-zoom">
+/* Zoom expands equally to the left and right of the headline's center. */
+.toprow .topHeadline,.toprow .topHeadline.isTyping{
+  transform-origin:center center!important;
+  animation:headlineBalancedZoom 2.6s ease-in-out infinite!important;
+  will-change:transform;
+}
+@keyframes headlineBalancedZoom{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.075)}
+}
+@media(prefers-reduced-motion:reduce){
+  .toprow .topHeadline,.toprow .topHeadline.isTyping{
+    animation:none!important;transform:none!important;will-change:auto;
+  }
+}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="wrap toprow"><span class="topHeadline" data-content="top_tagline">Study &amp; Work in Japan</span><span class="worldClocks" aria-label="Current time in Nepal and Japan"><span><span data-content="nepal_clock_label">🇳🇵 Nepal: </span><time id="nepalClock">--:--:--</time></span><span class="clockDivider">|</span><span><span data-content="japan_clock_label">🇯🇵 Japan: </span><time id="japanClock">--:--:--</time></span></span><span data-content="top_hours">🕘 Sun–Fri: 7:30 AM – 4:30 PM</span></div></div>
