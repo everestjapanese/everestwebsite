@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" data-content="meta_description" data-content-attr="content" content="Learn Japanese and prepare for study and work opportunities in Japan with Everest Japanese Language Institute, Waling, Nepal.">
+<meta name="description" data-content="meta_description" data-content-attr="content" content="Learn Japanese and prepare for study, JLPT, JFT-Basic and SSW opportunities with Everest Japanese Language Institute in Waling, Nepal.">
 <link rel="canonical" href="https://everestjapanese.com.np/">
 <meta name="theme-color" content="#303b91">
 <meta property="og:type" content="website">
@@ -47,12 +47,8 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff}a{text-decoration:none;color:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.topbar{background:#22285f;color:#e9eaff;font-size:12px;padding:10px 0}
 /* Header headline: prominent, left-aligned and gently animated */
 .toprow [data-content="top_hours"]{display:inline-block;transform:none!important;animation:none!important;text-shadow:none!important;box-shadow:none!important;filter:none!important;will-change:auto}
-.toprow .topHeadline{order:0;margin-right:auto;text-align:left;font-size:19px;font-weight:900;line-height:1.25;letter-spacing:.045em;color:#fff;text-shadow:0 0 6px rgba(48,59,145,.95),0 0 13px rgba(99,49,143,.82),0 0 22px rgba(212,20,145,.62);transform-origin:left center;animation:headlineSlideIn .85s cubic-bezier(.16,1,.3,1) both,headlineZoom 3s ease-in-out .85s infinite,headerHeadlineGlow 2.8s ease-in-out .85s infinite}
-.toprow .topHeadline.isTyping::after{content:"";display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-.12em;background:#f3a6df;box-shadow:0 0 8px #d41491;animation:typingCaret .75s steps(1) infinite}
-@keyframes headlineSlideIn{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:translateX(0)}}
-@keyframes headlineZoom{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
-@keyframes typingCaret{50%{opacity:0}}
-@keyframes headerHeadlineGlow{0%,100%{opacity:1;text-shadow:0 0 7px rgba(48,59,145,.95),0 0 14px rgba(99,49,143,.78),0 0 20px rgba(212,20,145,.55)}50%{opacity:1;text-shadow:0 0 10px rgba(48,59,145,1),0 0 20px rgba(99,49,143,1),0 0 30px rgba(212,20,145,.9)}}
+.toprow .topHeadline{order:0;margin-right:auto;text-align:left;font-size:19px;font-weight:900;line-height:1.25;letter-spacing:.045em;color:#fff;text-shadow:0 0 6px rgba(48,59,145,.95),0 0 13px rgba(99,49,143,.82),0 0 22px rgba(212,20,145,.62);transform-origin:left center}
+
 @media(max-width:760px){.toprow .topHeadline{width:100%;text-align:left;font-size:17px;margin:0 0 4px;order:0}}
 @media(prefers-reduced-motion:reduce){.toprow .topHeadline{animation:none;transform:none}.toprow .topHeadline.isTyping::after{animation:none}.toprow [data-content="top_hours"]{animation:none;transform:none}}
 .worldClocks{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}.worldClocks time{color:#fff;font-weight:800;letter-spacing:.25px}.clockDivider{opacity:.5}@media(max-width:760px){.toprow{justify-content:center;text-align:center;gap:8px 14px}.worldClocks{order:3;width:100%;justify-content:center}.topbar{padding:9px 0}}.toprow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:18px;row-gap:8px}
@@ -223,7 +219,6 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
         if(attr) el.setAttribute(attr,v); else if(["hero_title","hero_note","about_link","office_hours_html"].includes(el.dataset.content)) el.innerHTML=v; else el.textContent=v;
       }
     });
-    if(window.animateTopHeadline) window.animateTopHeadline();
     const stories=document.getElementById("student-stories");
     if(stories){
       [1,2,3].forEach(n=>{const quote=(c["story"+n+"_quote"]||"").trim();const card=stories.querySelector('[data-story-card="'+n+'"]');if(card)card.hidden=!quote;});
