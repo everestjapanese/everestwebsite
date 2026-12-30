@@ -330,7 +330,8 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
     const c=data?.content||{};
     document.querySelectorAll('[data-content]').forEach(el=>{
       const v=(el.dataset.content==="map_embed_url") ? null : c[el.dataset.content];
-      if(typeof v==='string'){
+      // Do not let empty/stale CMS values erase the homepage's built-in New Courses & Special Offers content.
+      if(typeof v==='string' && (v.trim() || !el.dataset.content.startsWith("launch_"))){
         const attr=el.dataset.contentAttr;
         if(attr) el.setAttribute(attr,v); else if(["hero_title","hero_note","about_link","office_hours_html"].includes(el.dataset.content)) el.innerHTML=v; else el.textContent=v;
       }
