@@ -249,6 +249,21 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   }
 }
 </style>
+
+<style id="mobile-menu-and-cta-fix">
+@media (max-width:680px){
+  header.nav .navinner{position:relative}
+  header.nav .links{display:none!important;position:absolute!important;top:72px!important;left:0!important;right:0!important;width:100%!important;max-height:calc(100dvh - 155px)!important;overflow-y:auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;white-space:normal!important;flex-wrap:nowrap!important;padding:12px 20px 18px!important;margin:0!important;background:#fff!important;border-top:1px solid #eee!important;box-shadow:0 14px 24px rgba(27,32,80,.13)!important;z-index:120!important}
+  header.nav .links.open{display:flex!important}
+  header.nav .links>a,header.nav .links .navDropTrigger{display:flex!important;align-items:center!important;min-height:43px!important;width:100%!important;padding:8px 4px!important;font-size:14px!important;line-height:1.35!important;white-space:normal!important}
+  header.nav .links .navDrop{width:100%!important}
+  .hero{padding-top:38px!important;padding-bottom:125px!important}
+  .heroGrid{padding-bottom:0!important}
+  .hero h1{line-height:1.12!important;overflow-wrap:break-word!important}
+  .mobileCta{bottom:max(10px,env(safe-area-inset-bottom))!important;left:12px!important;right:12px!important}
+  .mobileCta a{min-height:54px!important}
+}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="wrap toprow"><span class="topHeadline" data-content="top_tagline">Study &amp; Work in Japan</span><span class="worldClocks" aria-label="Current time in Nepal and Japan"><span><span data-content="nepal_clock_label">🇳🇵 Nepal: </span><time id="nepalClock">--:--:--</time></span><span class="clockDivider">|</span><span><span data-content="japan_clock_label">🇯🇵 Japan: </span><time id="japanClock">--:--:--</time></span></span><span data-content="top_hours">🕘 Sun–Fri: 7:30 AM – 4:30 PM</span></div></div>
