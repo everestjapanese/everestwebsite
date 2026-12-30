@@ -391,4 +391,40 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 })();
 </script>
 
+
+<style>
+.hero .eyebrow.typing-effect{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom;border-right:2px solid currentColor;padding-right:4px;animation:heroTypingCursor .75s steps(1) infinite}
+@keyframes heroTypingCursor{50%{border-color:transparent}}
+@media(prefers-reduced-motion:reduce){.hero .eyebrow.typing-effect{animation:none;border-right:0}}
+</style>
+<script>
+(function(){
+  function startHeroTyping(){
+    const el=document.querySelector('.hero .eyebrow[data-content="hero_eyebrow"]');
+    if(!el||el.dataset.typingStarted)return;
+    el.dataset.typingStarted="true";
+    const phrase="Your journey to Japan starts here";
+    let index=0, deleting=false;
+    el.classList.add("typing-effect");
+    function tick(){
+      if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=phrase;return;}
+      if(!deleting){
+        index++;
+        el.textContent=phrase.slice(0,index);
+        if(index>=phrase.length){deleting=true;setTimeout(tick,5000);return;}
+        setTimeout(tick,85);
+      }else{
+        index--;
+        el.textContent=phrase.slice(0,index);
+        if(index<=0){deleting=false;setTimeout(tick,450);return;}
+        setTimeout(tick,38);
+      }
+    }
+    el.textContent="";
+    tick();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",startHeroTyping,{once:true});
+  else startHeroTyping();
+})();
+</script>
 </body></html>
