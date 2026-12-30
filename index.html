@@ -535,4 +535,27 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 }
 </style>
 
+
+<style id="mobile-cta-scroll-visibility">
+@media(max-width:680px){
+  .mobileCta{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .25s ease,transform .25s ease,visibility .25s ease!important}
+  .mobileCta.is-visible{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important}
+}
+</style>
+<script>
+(function(){
+  function setupMobileCta(){
+    const cta=document.querySelector('.mobileCta');
+    const hero=document.querySelector('.hero');
+    if(!cta||!hero)return;
+    if(window.matchMedia('(max-width:680px)').matches){
+      const update=()=>cta.classList.toggle('is-visible',hero.getBoundingClientRect().bottom < 90);
+      update();
+      window.addEventListener('scroll',update,{passive:true});
+      window.addEventListener('resize',update);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupMobileCta);else setupMobileCta();
+})();
+</script>
 </body></html>
