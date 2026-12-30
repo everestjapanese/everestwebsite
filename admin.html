@@ -136,6 +136,48 @@ $("uploadAboutImage").onclick=async()=>{const f=$("aboutImageFile").files[0];if(
 
 $("saveTeamProfiles").onclick=async()=>{for(let n=1;n<=6;n++){content["team"+n+"_name"]=$("team"+n+"_name").value.trim();content["team"+n+"_designation"]=$("team"+n+"_designation").value.trim();content["team"+n+"_id"]=$("team"+n+"_id").value.trim();}const {error}=await sb.from("site_content").upsert({id:1,content,updated_at:new Date().toISOString()});$("teamSaveStatus").textContent=error?error.message:"All six staff profiles saved successfully.";};
 document.querySelectorAll("[data-upload-team]").forEach(button=>button.addEventListener("click",async()=>{const n=Number(button.dataset.uploadTeam);const file=$("team"+n+"File").files[0];const status=$("team"+n+"Status");if(!file){status.textContent="Please choose a staff photo.";return;}if(!/^image\/(png|jpeg|webp)$/.test(file.type)){status.textContent="Please upload PNG, JPG or WebP.";return;}if(file.size>8*1024*1024){status.textContent="Please choose an image smaller than 8 MB.";return;}button.disabled=true;status.textContent="Uploading photo...";const ext=file.name.split(".").pop().toLowerCase();const path="staff-"+n+"-"+Date.now()+"."+ext;const {error}=await sb.storage.from("site-assets").upload(path,file,{upsert:true,contentType:file.type});if(error){status.textContent=error.message;button.disabled=false;return;}const {data}=sb.storage.from("site-assets").getPublicUrl(path);content["team"+n+"_photo"]=data.publicUrl;const {error:e2}=await sb.from("site_content").upsert({id:1,content,updated_at:new Date().toISOString()});status.textContent=e2?e2.message:"Staff photo uploaded and saved.";if(!e2)fillEditor();button.disabled=false;}));
+// Our Story Gallery: save event text and upload event photos
+function collectEventDetails(){
+  for(let n=1;n<=6;n++){
+    content["event"+n+"_title"]=$("event"+n+"_title").value.trim();
+    content["event"+n+"_date"]=$("event"+n+"_date").value.trim();
+    content["event"+n+"_caption"]=$("event"+n+"_caption").value.trim();
+  }
+}
+$("saveEventGallery").onclick=async()=>{
+  collectEventDetails();
+  $("eventSaveStatus").textContent="Saving event details...";
+  const {error}=await sb.from("site_content").upsert({id:1,content,updated_at:new Date().toISOString()});
+  $("eventSaveStatus").textContent=error?("Save failed: "+error.message):"Event details saved successfully.";
+};
+document.querySelectorAll("[data-upload-event]").forEach(button=>button.addEventListener("click",async()=>{
+  const n=Number(button.dataset.uploadEvent);
+  const file=$("event"+n+"File").files[0];
+  const status=$("event"+n+"Status");
+  if(!file){status.textContent="Please choose an event photo first.";return;}
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)){status.textContent="Please upload PNG, JPG or WebP.";return;}
+  if(file.size>8*1024*1024){status.textContent="Please choose an image smaller than 8 MB.";return;}
+  button.disabled=true;
+  status.textContent="Uploading event photo...";
+  try{
+    collectEventDetails();
+    const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+    const path="event-"+n+"-"+Date.now()+"."+ext;
+    const {error}=await sb.storage.from("site-assets").upload(path,file,{upsert:true,contentType:file.type});
+    if(error)throw error;
+    const {data}=sb.storage.from("site-assets").getPublicUrl(path);
+    content["event"+n+"_photo"]=data.publicUrl;
+    const {error:saveError}=await sb.from("site_content").upsert({id:1,content,updated_at:new Date().toISOString()});
+    if(saveError)throw saveError;
+    $("event"+n+"Preview").src=data.publicUrl;
+    status.textContent="Event photo uploaded and saved successfully.";
+    $("eventSaveStatus").textContent="Event "+n+" photo and details saved.";
+  }catch(error){
+    status.textContent="Upload failed: "+(error.message||String(error));
+  }finally{
+    button.disabled=false;
+  }
+}));
 $("refreshEnquiries").onclick=async()=>{const {data,error}=await sb.from("enquiries").select("*").order("created_at",{ascending:false}).limit(100);$("enquiries").innerHTML="";if(error){$("enquiryStatus").textContent=error.message;return;}$("enquiryStatus").textContent=data.length+" enquiries found.";data.forEach(x=>{const d=document.createElement("div");d.className="item";const dt=new Date(x.created_at).toLocaleString();d.innerHTML="<b>"+escapeHtml(x.full_name)+" · "+escapeHtml(x.phone)+"</b><span>"+escapeHtml(x.interest||"")+" · "+escapeHtml(x.class_preference||"")+"</span><p>"+escapeHtml(x.message||"")+"</p><small>"+dt+"</small>";$("enquiries").appendChild(d);});};
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 session();
