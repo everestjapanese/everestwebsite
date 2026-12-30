@@ -464,4 +464,31 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   else startHeroTyping();
 })();
 </script>
+
+/* Header title matches the hero eyebrow: uppercase typewriter + zoom/glow */
+.toprow .topHeadline.header-typing{display:inline-block;white-space:nowrap;overflow:hidden;border-right:2px solid #f3a6df;padding-right:4px;text-transform:uppercase;animation:headerCursor .75s steps(1) infinite,headlineSmoothZoom 2.4s ease-in-out infinite,headlineSoftGlow 2.4s ease-in-out infinite!important}
+@keyframes headerCursor{50%{border-color:transparent}}
+@media(prefers-reduced-motion:reduce){.toprow .topHeadline.header-typing{animation:none!important;border:0;transform:none}}
+
+
+<script>
+(function(){
+  function startHeaderTyping(){
+    const el=document.querySelector('.toprow .topHeadline[data-content="top_tagline"]');
+    if(!el||el.dataset.headerTypingStarted)return;
+    el.dataset.headerTypingStarted="1";
+    const phrase="STUDY & WORK IN JAPAN";
+    let i=0, deleting=false;
+    el.classList.add("header-typing");
+    function tick(){
+      if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=phrase;el.classList.remove("header-typing");return;}
+      if(!deleting){i++;el.textContent=phrase.slice(0,i);if(i>=phrase.length){deleting=true;setTimeout(tick,2800);return;}setTimeout(tick,85);}
+      else{i--;el.textContent=phrase.slice(0,i);if(i<=0){deleting=false;setTimeout(tick,450);return;}setTimeout(tick,38);}
+    }
+    el.textContent="";tick();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",startHeaderTyping,{once:true});else startHeaderTyping();
+})();
+</script>
+
 </body></html>
