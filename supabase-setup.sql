@@ -36,3 +36,5 @@ drop policy if exists "Signed-in admins can upload site assets" on storage.objec
 create policy "Signed-in admins can upload site assets" on storage.objects for insert to authenticated with check (bucket_id = 'site-assets' and lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
 drop policy if exists "Signed-in admins can update site assets" on storage.objects;
 create policy "Signed-in admins can update site assets" on storage.objects for update to authenticated using (bucket_id = 'site-assets' and lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com') with check (bucket_id = 'site-assets' and lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
+drop policy if exists "Signed-in admins can delete site assets" on storage.objects;
+create policy "Signed-in admins can delete site assets" on storage.objects for delete to authenticated using (bucket_id = 'site-assets' and lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
