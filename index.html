@@ -492,4 +492,26 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 })();
 </script>
 
+
+<style>
+/* Everest logo panel: subtle brand-colour gradient frame */
+#about .logoPanel{
+  border-radius:32px 120px 32px 32px;
+  isolation:isolate;
+}
+#about .logoPanel::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:5;
+  padding:4px;
+  border-radius:inherit;
+  background:linear-gradient(135deg,#303b91 0%,#5140a5 28%,#c21891 68%,#ed4b9b 84%,#303b91 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+</style>
+
 </body></html>
