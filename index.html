@@ -466,9 +466,10 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 </script>
 
 /* Header title matches the hero eyebrow: uppercase typewriter + zoom/glow */
-.toprow .topHeadline.header-typing{display:inline-block;white-space:nowrap;overflow:hidden;border-right:2px solid #f3a6df;padding-right:4px;text-transform:uppercase;animation:headerCursor .75s steps(1) infinite,headlineSmoothZoom 2.4s ease-in-out infinite,headlineSoftGlow 2.4s ease-in-out infinite!important}
+.toprow .topHeadline.header-typing{display:inline-block;white-space:nowrap;overflow:hidden;border-right:2px solid #f3a6df;padding-right:4px;text-transform:uppercase;animation:headerCursor .75s steps(1) infinite!important}
+.toprow .topHeadline.header-animated{display:inline-block;text-transform:uppercase;border:0;padding-right:0;animation:headlineSmoothZoom 2.4s ease-in-out infinite,headlineSoftGlow 2.4s ease-in-out infinite!important}
 @keyframes headerCursor{50%{border-color:transparent}}
-@media(prefers-reduced-motion:reduce){.toprow .topHeadline.header-typing{animation:none!important;border:0;transform:none}}
+@media(prefers-reduced-motion:reduce){.toprow .topHeadline.header-typing,.toprow .topHeadline.header-animated{animation:none!important;border:0;transform:none}}
 
 
 <script>
@@ -482,7 +483,7 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
     el.classList.add("header-typing");
     function tick(){
       if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=phrase;el.classList.remove("header-typing");return;}
-      if(!deleting){i++;el.textContent=phrase.slice(0,i);if(i>=phrase.length){deleting=true;setTimeout(tick,2800);return;}setTimeout(tick,85);}
+      if(!deleting){i++;el.textContent=phrase.slice(0,i);if(i>=phrase.length){el.classList.remove("header-typing");el.classList.add("header-animated");return;}setTimeout(tick,85);}
       else{i--;el.textContent=phrase.slice(0,i);if(i<=0){deleting=false;setTimeout(tick,450);return;}setTimeout(tick,38);}
     }
     el.textContent="";tick();
