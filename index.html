@@ -8,7 +8,18 @@
 header.nav{display:flex!important;position:sticky!important;top:0!important;height:86px!important;min-height:86px!important;align-items:center!important;background:#fff!important;z-index:100!important;margin:0!important;padding:0!important}
 header.nav .navinner{width:min(1160px,calc(100% - 44px))!important;height:86px!important;min-height:86px!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important}
 header.nav .brand{display:flex!important;align-items:center!important;flex:0 0 290px!important;width:290px!important;height:70px!important;max-width:38vw!important;overflow:hidden!important}
-header.nav .brand img{display:block!important;width:290px!important;height:70px!important;min-width:290px!important;max-width:100%!important;max-height:70px!important;object-fit:contain!important;object-position:left center!important}
+header.nav .brand img{display:block!important;width:235px!important;height:70px!important;min-width:235px!important;max-width:100%!important;max-height:70px!important;object-fit:contain!important;object-position:left center!important}
+header.nav .brand{flex:0 0 235px!important;width:235px!important;max-width:235px!important}
+header.nav .navinner{gap:16px!important}
+header.nav .links{display:flex!important;flex:1 1 auto!important;justify-content:space-between!important;gap:clamp(9px,1.15vw,16px)!important;white-space:nowrap!important;flex-wrap:nowrap!important;font-size:12px!important}
+header.nav .links a{white-space:nowrap!important;flex:0 0 auto!important}
+header.nav .navCta{flex:0 0 auto!important;padding:12px 17px!important;white-space:nowrap!important}
+@media(max-width:1050px) and (min-width:681px){
+ header.nav .brand,header.nav .brand img{width:205px!important;min-width:205px!important;max-width:205px!important}
+ header.nav .links{gap:8px!important;font-size:10px!important}
+ header.nav .navinner{gap:10px!important}
+ header.nav .navCta{padding:10px 12px!important;font-size:11px!important}
+}
 @media(max-width:680px){
 header.nav{height:72px!important;min-height:72px!important}
 header.nav .navinner{height:72px!important;min-height:72px!important}
