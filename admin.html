@@ -5,7 +5,7 @@
 </style></head><body><div class="shell">
 <div class="head"><div><div class="brand">EVEREST <span style="color:var(--pink)">ADMIN</span></div><div class="muted">Website content & enquiries management</div></div><div class="row"><a href="index.html" target="_blank">View website ↗</a><button id="logout" class="btn secondary hidden">Log out</button></div></div>
 <div id="setupWarning" class="panel hidden"><h2>Supabase setup required</h2><p class="muted">Open <b>supabase-config.js</b> and enter your Supabase Project URL and anon/public key. Never use the service_role key here.</p></div>
-<section id="loginPanel" class="panel login"><h1>Admin Login</h1><p class="muted">Sign in using the admin email and password created in your Supabase dashboard.</p><form id="loginForm"><label>Email</label><input id="email" type="email" value="everestwaling@gmail.com" required autocomplete="username"><label>Password</label><input id="password" type="password" required autocomplete="current-password"><p><button class="btn">Sign in securely</button></p></form><div id="loginStatus" class="status"></div></section>
+<section id="loginPanel" class="panel login"><h1>Admin Login</h1><p class="muted">Sign in using the admin email and password created in your Supabase dashboard.</p><form id="loginForm"><label>Email</label><input id="email" type="email" value="everestwaling@gmail.com" required autocomplete="username"><label>Password</label><input id="password" type="password" required autocomplete="current-password"><p><button type="submit" class="btn">Sign in securely</button></p></form><div id="loginStatus" class="status"></div></section>
 <div id="dashboard" class="hidden"><div class="panel" id="editorGuide"><h2>Website Editing — Step by Step</h2><p class="muted">वेबसाइटमा देखिने सामग्री क्रमअनुसार सम्पादन गर्नुहोस्। एउटा चरण पूरा भएपछि Next थिच्नुहोस्। अन्त्यमा Save website information थिच्न नबिर्सनुहोस्।</p><div class="step-nav"><button type="button" class="btn secondary active" data-go-step="1">1. Contact & Links</button><button type="button" class="btn secondary" data-go-step="2">2. Homepage Text</button><button type="button" class="btn secondary" data-go-step="3">3. Images & Logo</button><button type="button" class="btn secondary" data-go-step="4">4. Enquiries</button></div><div class="step-progress"><span id="stepProgress" style="width:25%"></span></div><div class="row step-controls"><button type="button" id="prevStep" class="btn secondary" disabled>← Previous</button><span id="stepLabel" class="muted">Step 1 of 4</span><button type="button" id="nextStep" class="btn">Next Step →</button></div></div>
 <section class="panel" data-edit-step="1"><h2>Step 1: Contact information</h2><div class="grid"><div><label>Official email</label><input id="emailSetting" value="info@everestjapanese.com.np"></div><div><label>Office phone</label><input id="phone1" value="+977 063 590718"></div><div><label>Mobile / WhatsApp</label><input id="phone2" value="9846012718"></div><div><label>Address</label><input id="address" value="Waling, Syangja, Gandaki Province, Nepal"></div></div><p class="muted">These details are saved in the public website settings.</p></section>
 <section class="panel" data-edit-step="1"><h2>Step 1: Social Media & Location Links</h2><div class="grid">
@@ -106,13 +106,33 @@ $("nextStep").addEventListener("click",()=>showEditStep(activeEditStep===4?1:act
 showEditStep(1);
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  $("loginStatus").textContent="Signing in...";
-  const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
-  if(error){$("loginStatus").textContent=error.message;return;}
-  $("loginStatus").textContent="";
-  await session();
+  const button=$("loginForm").querySelector('button[type="submit"]');
+  const status=$("loginStatus");
+  if(!sb){status.style.color="#b42318";status.textContent="Login service is not connected. Please refresh this page or contact the website administrator.";return;}
+  if(button)button.disabled=true;
+  status.style.color="#267447";
+  status.textContent="Signing in...";
+  try{
+    const {data,error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    if(error)throw error;
+    if(!data?.session)throw new Error("Login could not be completed. Please check your email and password.");
+    if(data.user?.email?.toLowerCase()!==ADMIN_EMAIL){
+      await sb.auth.signOut();
+      throw new Error("This account is not authorized for the Everest admin panel.");
+    }
+    status.textContent="Login successful. Loading admin panel...";
+    await session();
+  }catch(error){
+    status.style.color="#b42318";
+    status.textContent=error?.message||"Login failed. Please try again.";
+  }finally{
+    if(button)button.disabled=false;
+  }
 });
-session();
+session().catch(error=>{
+  $("loginStatus").style.color="#b42318";
+  $("loginStatus").textContent="Could not check login session: "+(error?.message||String(error));
+});
 $("logout").onclick=async()=>{await sb.auth.signOut();location.reload();};
 $("saveContent").onclick=async()=>{try{let advanced=JSON.parse($("jsonEditor").value);const allFields={};document.querySelectorAll("[data-content-key]").forEach(el=>allFields[el.dataset.contentKey]=el.value);content={...advanced,...allFields,hero_eyebrow:$("hero_eyebrow").value,hero_description:$("hero_description").value,about_heading:$("about_heading").value,about_description:$("about_description").value,courses_heading:$("courses_heading").value,cta_heading:$("cta_heading").value,contact_heading:$("contact_heading").value,email:$("emailSetting").value,phone1:$("phone1").value,phone2:$("phone2").value,address:$("address").value,map_url:$("map_url").value,youtube_url:$("youtube_url").value,video_embed_url:$("video_embed_url").value,tiktok_url:$("tiktok_url").value,instagram_url:$("instagram_url").value,facebook_url:$("facebook_url").value,whatsapp_url:$("whatsapp_url").value};const {error}=await sb.from("site_content").upsert({id:1,content,updated_at:new Date().toISOString()});$("saveStatus").textContent=error?error.message:"Saved successfully. Refresh your website to see changes.";if(!error)fillEditor();}catch(e){$("saveStatus").textContent="Invalid JSON: "+e.message;}};
 $("uploadLogo").onclick=async()=>{const f=$("logoFile").files[0];if(!f){$("logoStatus").textContent="Please choose a logo file.";return;}const ext=f.name.split(".").pop().toLowerCase();const path="institute-logo-"+Date.now()+"."+ext;const {error}=await sb.storage.from("site-assets").upload(path,f,{upsert:true,contentType:f.type});if(error){$("logoStatus").textContent=error.message+" (Check that the public site-assets bucket exists.)";return;}const {data}=sb.storage.from("site-assets").getPublicUrl(path);content.logo_url=data.publicUrl;const {error:e2}=await sb.from("site_content").upsert({id:1,content,updated_at:new Date().toISOString()});$("logoStatus").textContent=e2?e2.message:"Logo uploaded and saved.";fillEditor();};
