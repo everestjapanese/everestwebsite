@@ -206,54 +206,88 @@ function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 </script>
 <script id="admin-photo-preview-buttons">
 (function(){
+  let activeObjectUrl=null;
+  function ensureModal(){
+    let modal=document.getElementById("photoPreviewModal");
+    if(modal)return modal;
+    modal=document.createElement("div");
+    modal.id="photoPreviewModal";
+    modal.setAttribute("role","dialog");
+    modal.setAttribute("aria-modal","true");
+    modal.setAttribute("aria-label","Photo preview");
+    modal.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(8,12,35,.88);display:none;align-items:center;justify-content:center;padding:22px;box-sizing:border-box";
+    modal.innerHTML='<div style="position:relative;width:min(960px,96vw);max-height:92vh;background:#fff;border-radius:18px;padding:16px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><button type="button" id="closePhotoPreview" aria-label="Close photo preview" style="position:absolute;right:10px;top:10px;z-index:2;border:0;border-radius:999px;background:#202452;color:#fff;font-size:24px;width:42px;height:42px;cursor:pointer">×</button><img id="photoPreviewLarge" alt="Selected photo preview" style="display:block;max-width:100%;max-height:calc(92vh - 32px);object-fit:contain;border-radius:10px"></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});
+    modal.querySelector("#closePhotoPreview").addEventListener("click",closeModal);
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+    return modal;
+  }
+  function closeModal(){
+    const modal=document.getElementById("photoPreviewModal");
+    if(modal)modal.style.display="none";
+  }
+  function openPreview(src){
+    const modal=ensureModal();
+    const image=modal.querySelector("#photoPreviewLarge");
+    image.src=src;
+    modal.style.display="flex";
+  }
   function addPhotoPreviewButtons(){
     document.querySelectorAll('input[type="file"][accept*="image"]').forEach(function(input){
-      if(input.dataset.previewButtonAdded==="1") return;
-      const panel=input.closest(".panel") || input.parentElement;
-      const preview=panel ? panel.querySelector("img.preview") : null;
-      if(!preview) return;
-      input.dataset.previewButtonAdded="1";
-      const button=document.createElement("button");
-      button.type="button";
-      button.className="btn secondary";
-      button.textContent="Preview Photo";
-      button.style.margin="8px 0 0 8px";
-      button.addEventListener("click",function(){
-        const file=input.files && input.files[0];
-        if(!file){
+      const panel=input.closest(".panel")||input.parentElement;
+      const preview=panel?panel.querySelector("img.preview"):null;
+      if(!preview)return;
+      let button=input.parentElement.querySelector('[data-live-photo-preview="1"]');
+      if(!button){
+        button=document.createElement("button");
+        button.type="button";
+        button.className="btn secondary";
+        button.textContent="Preview Photo";
+        button.setAttribute("data-live-photo-preview","1");
+        button.style.cssText="margin:8px 0 0 8px;cursor:pointer";
+        input.insertAdjacentElement("afterend",button);
+      }
+      input.addEventListener("change",function(){
+        const file=input.files&&input.files[0];
+        if(!file)return;
+        if(!/^image\/(png|jpeg|webp)$/.test(file.type)){
+          button.textContent="Use PNG, JPG or WebP";
+          input.value="";
+          window.setTimeout(function(){button.textContent="Preview Photo";},1800);
+          return;
+        }
+        if(input.dataset.localPreviewUrl)URL.revokeObjectURL(input.dataset.localPreviewUrl);
+        const url=URL.createObjectURL(file);
+        input.dataset.localPreviewUrl=url;
+        preview.src=url;
+        preview.style.cursor="zoom-in";
+        preview.title="Click to view full-size preview";
+      });
+      button.onclick=function(){
+        const file=input.files&&input.files[0];
+        if(file&&!/^image\/(png|jpeg|webp)$/.test(file.type)){
+          button.textContent="Use PNG, JPG or WebP";
+          return;
+        }
+        const src=file?input.dataset.localPreviewUrl:preview.currentSrc||preview.src;
+        if(!src||preview.naturalWidth===0&&!file){
           button.textContent="Choose a photo first";
           window.setTimeout(function(){button.textContent="Preview Photo";},1800);
           return;
         }
-        if(!/^image\/(png|jpeg|webp)$/.test(file.type)){
-          button.textContent="Use PNG, JPG or WebP";
-          window.setTimeout(function(){button.textContent="Preview Photo";},1800);
-          return;
-        }
-        if(preview.dataset.localPreviewUrl){
-          URL.revokeObjectURL(preview.dataset.localPreviewUrl);
-        }
-        const url=URL.createObjectURL(file);
-        preview.dataset.localPreviewUrl=url;
-        preview.onload=function(){
-          if(preview.dataset.localPreviewUrl===url){
-            URL.revokeObjectURL(url);
-            delete preview.dataset.localPreviewUrl;
-          }
-          preview.onload=null;
-        };
-        preview.src=url;
-        button.textContent="Preview Updated";
-        window.setTimeout(function(){button.textContent="Preview Photo";},1800);
-      });
-      input.insertAdjacentElement("afterend",button);
+        openPreview(src);
+      };
+      preview.style.cursor="zoom-in";
+      preview.title="Click to view full-size preview";
+      preview.onclick=function(){
+        const src=input.dataset.localPreviewUrl||preview.currentSrc||preview.src;
+        if(src&&preview.naturalWidth>0)openPreview(src);
+      };
     });
   }
-  if(document.readyState==="loading"){
-    document.addEventListener("DOMContentLoaded",addPhotoPreviewButtons);
-  }else{
-    addPhotoPreviewButtons();
-  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addPhotoPreviewButtons);
+  else addPhotoPreviewButtons();
 })();
 </script>
 </body></html>
