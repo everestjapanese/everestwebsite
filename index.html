@@ -266,6 +266,17 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   .mobileCta a{min-height:54px!important}
 }
 </style>
+
+<style id="mobile-hero-content-order-fix">
+@media(max-width:680px){
+  /* Keep the main message first on phones, followed by the Japan photo. */
+  .heroGrid{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:20px!important}
+  .heroGrid>div:first-child{order:1;min-width:0}
+  .heroGrid>.heroVisual{order:2;width:100%;min-width:0;min-height:270px!important;height:270px!important}
+  .heroVisual>.fc1{left:0!important;right:auto!important}
+  .heroVisual>.fc2{left:auto!important;right:10px!important}
+}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="wrap toprow"><span class="topHeadline" data-content="top_tagline">Study &amp; Work in Japan</span><span class="worldClocks" aria-label="Current time in Nepal and Japan"><span><span data-content="nepal_clock_label">🇳🇵 Nepal: </span><time id="nepalClock">--:--:--</time></span><span class="clockDivider">|</span><span><span data-content="japan_clock_label">🇯🇵 Japan: </span><time id="japanClock">--:--:--</time></span></span><span data-content="top_hours">🕘 Sun–Fri: 7:30 AM – 4:30 PM</span></div></div>
