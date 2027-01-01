@@ -351,27 +351,7 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
         if(attr) el.setAttribute(attr,v); else if(["hero_title","hero_note","about_link","office_hours_html"].includes(el.dataset.content)) el.innerHTML=v; else el.textContent=v;
       }
     });
-    // Keep approved section-heading capitalization even when older CMS values load.
-    const approvedHeadings={
-      about_heading:"A Strong Foundation for Your Japan Journey.",
-      courses_heading:"Courses Designed for Your Next Step",
-      pathways_heading:"Different Goals. One Place to Begin.",
-      process_heading:"Start Learning. Keep Moving Forward.",
-      strip2_description:"JLPT & JFT-Basic",
-      about_benefit4:"Online and in-person classes",
-      faq2_answer:"Online and in-person classes may be available. Contact the institute to confirm the current batch schedule.",
-      path2_title:"Employment for Skill Development (ESD)",
-      path1_description:"Build a strong foundation in Japanese and prepare for your next step toward higher education in Japan.",
-      path2_description:"Prepare your Japanese language skills, sector-specific knowledge, and interview communication skills for Employment for Skill Development (ESD) opportunities.",
-      path3_title:"Specified Skilled Worker (SSW)",
-      path3_description:"Prepare your Japanese language skills, sector-specific knowledge, and interview communication skills for Specified Skilled Worker (SSW) opportunities.",
-      offers1_title:"Employment for Skill Development (ESD) Programme",
-      copyright_text:"© 2027 Everest Japanese Language Institute. All rights reserved."
-    };
-    Object.entries(approvedHeadings).forEach(([key,value])=>{
-      const heading=document.querySelector('[data-content="'+key+'"]');
-      if(heading) heading.textContent=value;
-    });
+    // All homepage text and attributes are controlled by the Admin Panel CMS.
 
     const teamSection=document.getElementById("our-team");
     if(teamSection){[1,2,3,4,5,6].forEach(n=>{const name=(c["team"+n+"_name"]||"").trim();const designation=(c["team"+n+"_designation"]||"").trim();const staffId=(c["team"+n+"_id"]||"").trim();const photo=(c["team"+n+"_photo"]||"").trim();const card=teamSection.querySelector('[data-team-card="'+n+'"]');const img=card&&card.querySelector(".teamPhoto");const placeholder=card&&card.querySelector(".teamPlaceholder");if(img){img.hidden=!photo;if(photo)img.src=photo;}if(placeholder)placeholder.hidden=!!photo;if(card)card.classList.toggle("is-empty",!name&&!designation);});}
