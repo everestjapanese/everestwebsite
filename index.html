@@ -776,3 +776,54 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   }
 }
 </style>
+
+
+<style id="mobile-hero-desktop-match-final">
+@media (max-width:680px){
+  .hero{padding:48px 0 48px!important}
+  .heroGrid{
+    display:grid!important;
+    grid-template-columns:1.02fr .98fr!important;
+    align-items:center!important;
+    gap:12px!important;
+  }
+  .heroGrid>div:first-child{order:0!important;min-width:0!important;width:auto!important}
+  .heroGrid>.heroVisual{
+    order:0!important;
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    min-width:0!important;
+    height:300px!important;
+    min-height:300px!important;
+  }
+  .heroVisual>.photo{
+    position:absolute!important;
+    inset:12px 3px 25px 8px!important;
+    border-radius:25px 78px 25px 25px!important;
+  }
+  .heroVisual>.fc1{top:28px!important;left:-8px!important;right:auto!important}
+  .heroVisual>.fc2{right:-8px!important;left:auto!important;bottom:0!important}
+  .heroVisual>.floatCard{padding:10px 11px!important;border-radius:14px!important}
+  .heroVisual>.floatCard strong{font-size:11px!important;line-height:1.3!important}
+  .heroVisual>.floatCard small{font-size:9px!important}
+  .heroVisual .roundIcon{width:27px!important;height:27px!important;font-size:14px!important}
+  .hero h1{font-size:clamp(28px,7.1vw,39px)!important;line-height:1.08!important;letter-spacing:-.045em!important;margin:17px 0 13px!important}
+  .hero .eyebrow{font-size:9px!important;letter-spacing:.06em!important;padding:7px 9px!important;white-space:normal!important}
+  .hero .lead{font-size:12px!important;line-height:1.65!important}
+  .hero .actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin-top:17px!important}
+  .hero .actions .btn{width:100%!important;box-sizing:border-box!important;font-size:10px!important;padding:11px 8px!important;text-align:center!important}
+  .heroNote{font-size:9px!important;gap:7px!important;margin-top:15px!important}
+  .miniMarks i{width:23px!important;height:23px!important;font-size:8px!important}
+  .photo:after{bottom:28px!important;left:13px!important;right:8px!important;font-size:12px!important}
+}
+@media(max-width:390px){
+  .heroGrid{grid-template-columns:1fr 1fr!important;gap:9px!important}
+  .heroVisual{height:265px!important;min-height:265px!important}
+  .hero h1{font-size:clamp(25px,7vw,29px)!important}
+  .hero .lead{font-size:11px!important}
+  .heroVisual>.floatCard{padding:8px!important}
+  .heroVisual>.floatCard strong{font-size:10px!important}
+  .heroVisual>.floatCard small{font-size:8px!important}
+}
+</style>
