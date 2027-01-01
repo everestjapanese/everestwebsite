@@ -315,6 +315,34 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   .heroVisual .fc2 small{font-size:11px!important;line-height:normal!important;white-space:nowrap!important;margin-top:0!important}
 }
 </style>
+<style id="study-work-japan-static-final">
+/* Final deterministic override: the topbar headline must never animate or be hidden. */
+.topbar .toprow .topHeadline,
+.topbar .toprow .topHeadline.header-typing,
+.topbar .toprow .topHeadline.header-animated,
+.topbar .toprow .topHeadline.header-typing-only,
+.topbar .toprow .topHeadline.isTyping {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  animation-name: none !important;
+  transition: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  will-change: auto !important;
+  border: 0 !important;
+  padding-right: 0 !important;
+}
+.topbar .toprow .topHeadline::before,
+.topbar .toprow .topHeadline::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="wrap toprow"><span class="topHeadline" data-content="top_tagline">Study &amp; Work in Japan</span><span class="worldClocks" aria-label="Current time in Nepal and Japan"><span><span data-content="nepal_clock_label">🇳🇵 Nepal: </span><time id="nepalClock">--:--:--</time></span><span class="clockDivider">|</span><span><span data-content="japan_clock_label">🇯🇵 Japan: </span><time id="japanClock">--:--:--</time></span></span><span data-content="top_hours">🕘 Sun–Fri: 7:30 AM – 4:30 PM</span></div></div>
@@ -702,30 +730,33 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 })();
 </script>
 
-<style id="study-work-japan-no-animation">
-/* Keep STUDY & WORK IN JAPAN static: no typing, zoom, glow, cursor or transitions. */
-.toprow .topHeadline,
-.toprow .topHeadline.header-typing,
-.toprow .topHeadline.header-animated,
-.toprow .topHeadline.header-typing-only,
-.toprow .topHeadline.isTyping{
-  display:inline-block!important;
-  text-transform:uppercase!important;
-  white-space:normal!important;
-  overflow:visible!important;
-  width:auto!important;
-  opacity:1!important;
-  transform:none!important;
-  animation:none!important;
-  transition:none!important;
-  text-shadow:none!important;
-  filter:none!important;
-  border:0!important;
-  padding-right:0!important;
-  will-change:auto!important;
+<style id="study-work-japan-static-final">
+/* Final deterministic override: the topbar headline must never animate or be hidden. */
+.topbar .toprow .topHeadline,
+.topbar .toprow .topHeadline.header-typing,
+.topbar .toprow .topHeadline.header-animated,
+.topbar .toprow .topHeadline.header-typing-only,
+.topbar .toprow .topHeadline.isTyping {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  animation-name: none !important;
+  transition: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  will-change: auto !important;
+  border: 0 !important;
+  padding-right: 0 !important;
 }
-.toprow .topHeadline::before,
-.toprow .topHeadline::after{content:none!important;animation:none!important;transition:none!important}
+.topbar .toprow .topHeadline::before,
+.topbar .toprow .topHeadline::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+  transition: none !important;
+}
 </style>
 </body></html>
 
