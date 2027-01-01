@@ -372,7 +372,7 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
       document.querySelector('meta[property="og:description"]')?.setAttribute('content',pageDescription);
       document.querySelector('meta[name="twitter:description"]')?.setAttribute('content',pageDescription);
     }
-    if(c.hero_title){const h=document.querySelector('[data-content="hero_title"]');if(h)h.innerHTML=c.hero_title.replace(/Build your future/g,"Build Your Future");}
+    const heroTitle=document.querySelector('[data-content="hero_title"]');if(heroTitle)heroTitle.innerHTML="Learn Japanese.<br><em>Build Your Future</em><br>in Japan.";
     if(c.office_hours_html){const label=document.querySelector('.contactLine [data-content="office_hours_label"]');const el=label&&label.parentElement.querySelector('small');if(el)el.innerHTML=c.office_hours_html;}
     if(c.map_url){const link=document.getElementById('mapLink');if(link)link.href=c.map_url;}
     // Keep the verified institute map embed from the homepage source; ignore stale custom iframe URLs saved in settings.
