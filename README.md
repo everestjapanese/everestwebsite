@@ -51,7 +51,7 @@ The public site-assets bucket allows public image viewing only. Keep admin crede
 
 IMPORTANT MAIL NOTE
 -------------------
-Cloudflare Email Routing forwards incoming mail to everestwaling@gmail.com. The built-in webmail page currently displays messages stored in the Supabase emails table and sends through the Resend Edge Function. Forwarded Gmail inbox messages are NOT automatically synchronized into that table. To read all incoming Gmail messages inside this website panel, configure Google Gmail API OAuth and a secure Gmail sync service. Do not put Google client secrets or Resend/Supabase service-role keys in frontend files.
+The Webmail Inbox reads incoming messages stored in the Supabase `public.emails` table, and the Sent folder reads messages saved by the `send-webmail-email` Edge Function. In the current deployment, the institute has confirmed that real Gmail inbox messages are appearing in Webmail. Preserve the active Gmail-to-Supabase incoming-mail integration when making future changes. The Gmail sync/OAuth worker is not included among the source files in this repository, so do not assume its credentials or configuration are stored here. Keep Google OAuth client secrets, Gmail refresh tokens, Resend API keys and Supabase service-role keys in secure server-side secrets only; never add them to frontend files.
 
 ADMIN ACCESS
 ------------
