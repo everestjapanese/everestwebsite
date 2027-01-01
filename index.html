@@ -267,16 +267,6 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 }
 </style>
 
-<style id="mobile-hero-content-order-fix">
-@media(max-width:680px){
-  /* Keep the main message first on phones, followed by the Japan photo. */
-  .heroGrid{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:20px!important}
-  .heroGrid>div:first-child{order:1;min-width:0}
-  .heroGrid>.heroVisual{order:2;width:100%;min-width:0;min-height:270px!important;height:270px!important}
-  .heroVisual>.fc1{left:0!important;right:auto!important}
-  .heroVisual>.fc2{left:auto!important;right:10px!important}
-}
-</style>
 </head>
 <body>
 <div class="topbar"><div class="wrap toprow"><span class="topHeadline" data-content="top_tagline">Study &amp; Work in Japan</span><span class="worldClocks" aria-label="Current time in Nepal and Japan"><span><span data-content="nepal_clock_label">🇳🇵 Nepal: </span><time id="nepalClock">--:--:--</time></span><span class="clockDivider">|</span><span><span data-content="japan_clock_label">🇯🇵 Japan: </span><time id="japanClock">--:--:--</time></span></span><span data-content="top_hours">🕘 Sun–Fri: 7:30 AM – 4:30 PM</span></div></div>
@@ -638,45 +628,6 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 })();
 </script>
 
-<style id="mobile-hero-spacing-fix">
-@media(max-width:680px){
-  .hero{padding:34px 0 48px!important}
-  .heroGrid{gap:18px!important}
-  .heroVisual{min-height:270px!important;height:270px!important}
-  .photo{inset:8px 5px 18px 16px!important;border-radius:25px 78px 25px 25px!important}
-  .fc1{top:16px!important;left:0!important}
-  .fc2{right:-2px!important;bottom:-2px!important;gap:9px!important}
-  .floatCard{padding:12px 14px!important;border-radius:16px!important}
-  .floatCard strong{font-size:13px!important;line-height:1.3!important}
-  .floatCard small{font-size:10px!important}
-  .roundIcon{width:32px!important;height:32px!important;font-size:17px!important}
-  .hero h1{font-size:clamp(35px,9.2vw,39px)!important;line-height:1.1!important;margin:14px 0 12px!important;letter-spacing:-.045em!important}
-  .hero .lead{font-size:14px!important;line-height:1.65!important;margin:10px 0 0!important}
-  .hero .eyebrow{font-size:10px!important;letter-spacing:.08em!important;padding:7px 11px!important;max-width:100%!important}
-  .heroNote{margin-top:17px!important}
-}
-</style>
-
-<style id="mobile-hero-caption-clearance">
-@media(max-width:680px){
-  .photo:after{bottom:86px!important;left:20px!important;right:20px!important;font-size:16px!important;line-height:1.35!important}
-  .fc2{max-width:calc(100% - 18px)!important;padding:10px 12px!important}
-  .fc2 strong{font-size:12px!important}
-  .fc2 small{font-size:10px!important}
-}
-</style>
-
-
-
-<style id="hero-plates-opposite-alignment">
-/* Keep both floating plates extending beyond the photo by matching amounts. */
-.heroVisual>.fc1{left:0!important;right:auto!important}
-.heroVisual>.fc2{left:auto!important;right:-30px!important}
-@media(max-width:680px){
-  .heroVisual>.fc1{left:0!important;right:auto!important}
-  .heroVisual>.fc2{left:auto!important;right:10px!important}
-}
-</style>
 <style id="header-tagline-no-effects">
 .toprow .topHeadline,
 .toprow .topHeadline.header-typing,
@@ -695,54 +646,6 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 .toprow .topHeadline.header-typing-only{animation:headerTypingCursorOnly .75s steps(1) infinite!important}
 @media(prefers-reduced-motion:reduce){
   .toprow .topHeadline.header-typing-only{animation:none!important;border-right:0!important}
-}
-</style>
-<style id="mobile-hero-desktop-layout">
-/* Keep the desktop hero's left-copy / right-photo composition on mobile,
-   while scaling the same elements proportionally for narrow screens. */
-@media(max-width:680px){
-  .hero{padding:38px 0 48px!important}
-  .heroGrid{
-    display:grid!important;
-    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
-    align-items:center!important;
-    gap:12px!important;
-  }
-  .heroGrid>div:first-child{order:initial!important;min-width:0!important}
-  .heroGrid>.heroVisual{
-    order:initial!important;
-    display:block!important;
-    width:100%!important;
-    min-width:0!important;
-    min-height:260px!important;
-    height:260px!important;
-  }
-  .heroVisual>.photo{
-    inset:12px 2px 22px 2px!important;
-    border-radius:24px 70px 24px 24px!important;
-  }
-  .heroVisual>.fc1{top:4px!important;left:-4px!important;right:auto!important}
-  .heroVisual>.fc2{left:auto!important;right:-4px!important;bottom:0!important}
-  .heroVisual .floatCard{max-width:calc(100% + 4px)!important;padding:8px 9px!important;border-radius:12px!important}
-  .heroVisual .floatCard strong{font-size:10px!important;line-height:1.25!important}
-  .heroVisual .floatCard small{font-size:8px!important}
-  .heroVisual .roundIcon{width:23px!important;height:23px!important;font-size:12px!important}
-  .hero h1{font-size:clamp(24px,6.2vw,36px)!important;line-height:1.1!important;letter-spacing:-.045em!important;margin:13px 0!important}
-  .hero .eyebrow{font-size:8px!important;letter-spacing:.035em!important;padding:6px 8px!important}
-  .hero .lead{font-size:11px!important;line-height:1.55!important}
-  .hero .actions{gap:7px!important;margin-top:14px!important}
-  .hero .actions .btn{font-size:9px!important;padding:10px 9px!important;white-space:normal!important;text-align:center!important}
-  .heroNote{font-size:9px!important;gap:7px!important;margin-top:13px!important}
-  .miniMarks i{width:22px!important;height:22px!important;font-size:8px!important}
-  .photo:after{bottom:65px!important;left:12px!important;right:8px!important;font-size:12px!important;line-height:1.3!important}
-}
-@media(max-width:390px){
-  .heroGrid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)!important;gap:8px!important}
-  .heroVisual{min-height:225px!important;height:225px!important}
-  .hero h1{font-size:clamp(22px,6.1vw,27px)!important}
-  .hero .lead{font-size:10px!important}
-  .hero .actions .btn{font-size:8px!important;padding:9px 6px!important}
-  .heroVisual .floatCard{padding:7px!important}
 }
 </style>
 </body></html>
@@ -778,52 +681,3 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 </style>
 
 
-<style id="mobile-hero-desktop-match-final">
-@media (max-width:680px){
-  .hero{padding:48px 0 48px!important}
-  .heroGrid{
-    display:grid!important;
-    grid-template-columns:1.02fr .98fr!important;
-    align-items:center!important;
-    gap:12px!important;
-  }
-  .heroGrid>div:first-child{order:0!important;min-width:0!important;width:auto!important}
-  .heroGrid>.heroVisual{
-    order:0!important;
-    display:block!important;
-    position:relative!important;
-    width:100%!important;
-    min-width:0!important;
-    height:300px!important;
-    min-height:300px!important;
-  }
-  .heroVisual>.photo{
-    position:absolute!important;
-    inset:12px 3px 25px 8px!important;
-    border-radius:25px 78px 25px 25px!important;
-  }
-  .heroVisual>.fc1{top:28px!important;left:-8px!important;right:auto!important}
-  .heroVisual>.fc2{right:-8px!important;left:auto!important;bottom:0!important}
-  .heroVisual>.floatCard{padding:10px 11px!important;border-radius:14px!important}
-  .heroVisual>.floatCard strong{font-size:11px!important;line-height:1.3!important}
-  .heroVisual>.floatCard small{font-size:9px!important}
-  .heroVisual .roundIcon{width:27px!important;height:27px!important;font-size:14px!important}
-  .hero h1{font-size:clamp(28px,7.1vw,39px)!important;line-height:1.08!important;letter-spacing:-.045em!important;margin:17px 0 13px!important}
-  .hero .eyebrow{font-size:9px!important;letter-spacing:.06em!important;padding:7px 9px!important;white-space:normal!important}
-  .hero .lead{font-size:12px!important;line-height:1.65!important}
-  .hero .actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin-top:17px!important}
-  .hero .actions .btn{width:100%!important;box-sizing:border-box!important;font-size:10px!important;padding:11px 8px!important;text-align:center!important}
-  .heroNote{font-size:9px!important;gap:7px!important;margin-top:15px!important}
-  .miniMarks i{width:23px!important;height:23px!important;font-size:8px!important}
-  .photo:after{bottom:28px!important;left:13px!important;right:8px!important;font-size:12px!important}
-}
-@media(max-width:390px){
-  .heroGrid{grid-template-columns:1fr 1fr!important;gap:9px!important}
-  .heroVisual{height:265px!important;min-height:265px!important}
-  .hero h1{font-size:clamp(25px,7vw,29px)!important}
-  .hero .lead{font-size:11px!important}
-  .heroVisual>.floatCard{padding:8px!important}
-  .heroVisual>.floatCard strong{font-size:10px!important}
-  .heroVisual>.floatCard small{font-size:8px!important}
-}
-</style>
