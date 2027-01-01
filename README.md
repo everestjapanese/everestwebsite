@@ -45,7 +45,7 @@ ADMIN PANEL
 
 SECURITY NOTE
 Public visitors can read published website content and submit enquiries.
-Only everestwaling@gmail.com can update website content, read enquiries, and upload or update site assets.
+Only everestwaling@gmail.com can update website content, read or delete enquiries, and upload, update or delete site assets.
 The public site-assets bucket allows public image viewing only. Keep admin credentials private and use a strong password.
 
 
@@ -61,6 +61,10 @@ The current website and webmail admin allowlist uses everestwaling@gmail.com. Ap
 ## Website enquiry email notifications
 
 The public enquiry form continues to save each enquiry in the Supabase `enquiries` table. It also calls the `notify-enquiry` Supabase Edge Function, which sends a notification to `everestwaling@gmail.com` using Resend. The Resend API key is server-side only and must never be added to `index.html` or `supabase-config.js`.
+
+## Latest database policy update
+
+The latest `supabase-setup.sql` includes the admin-only permission required by the Admin Panel's **Delete enquiry** button. After pulling the latest repository version, run the complete updated `supabase-setup.sql` in Supabase Dashboard → SQL Editor. It safely recreates the named policies and does not delete existing enquiry records or website content.
 
 One-time setup in the Supabase project:
 
