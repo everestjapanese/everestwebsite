@@ -254,11 +254,27 @@ async function loadEnquiries(){
     del.addEventListener("click",async()=>{
       if(!x.id||!confirm("यो enquiry स्थायी रूपमा delete गर्ने? यो कार्य undo गर्न मिल्दैन।"))return;
       del.disabled=true;del.textContent="Deleting...";
-      const {error:deleteError}=await sb.from("enquiries").delete().eq("id",x.id);
-      if(deleteError){status.textContent="Delete failed: "+deleteError.message;del.disabled=false;del.textContent="Delete enquiry";return;}
-      d.remove();const remaining=host.querySelectorAll(".item").length;
-      status.textContent=remaining+" enquiries remaining. Enquiry deleted.";
-      if(!remaining)host.textContent="No enquiries remaining.";
+      try{
+        const {data:deletedRows,error:deleteError}=await sb.from("enquiries").delete().eq("id",x.id).select("id");
+        if(deleteError){
+          status.textContent="Delete failed: "+deleteError.message;
+          del.disabled=false;del.textContent="Delete enquiry";
+          return;
+        }
+        if(!deletedRows||deletedRows.length===0){
+          status.textContent="Delete was not confirmed. The enquiry is still in the database or the admin DELETE permission is missing. Please run the latest supabase-setup.sql in Supabase SQL Editor, then refresh enquiries.";
+          del.disabled=false;del.textContent="Delete enquiry";
+          await loadEnquiries();
+          return;
+        }
+        d.remove();
+        const remaining=host.querySelectorAll(".item").length;
+        status.textContent=remaining+" enquiries remaining. Enquiry permanently deleted.";
+        if(!remaining)host.textContent="No enquiries remaining.";
+      }catch(deleteException){
+        status.textContent="Delete failed: "+(deleteException?.message||String(deleteException));
+        del.disabled=false;del.textContent="Delete enquiry";
+      }
     });
     actions.appendChild(del);d.appendChild(actions);host.appendChild(d);
   });
