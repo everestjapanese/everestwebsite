@@ -19,8 +19,9 @@ using (lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
 -- Gmail API inbox sync: OAuth credentials/tokens stay server-side only.
 -- The Edge Function uses the Supabase service role; no browser policy is granted.
 alter table public.emails add column if not exists gmail_message_id text;
+drop index if exists public.emails_gmail_message_id_uidx;
 create unique index if not exists emails_gmail_message_id_uidx
-  on public.emails (gmail_message_id) where gmail_message_id is not null;
+  on public.emails (gmail_message_id);
 
 create table if not exists public.gmail_oauth_tokens (
   id integer primary key check (id = 1),
