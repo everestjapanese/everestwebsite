@@ -15,3 +15,25 @@ create policy "Everest admin can read webmail"
 on public.emails for select to authenticated
 using (lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
 -- Sending is performed by the Edge Function using the service role key.
+
+-- Gmail API inbox sync: OAuth credentials/tokens stay server-side only.
+-- The Edge Function uses the Supabase service role; no browser policy is granted.
+alter table public.emails add column if not exists gmail_message_id text;
+create unique index if not exists emails_gmail_message_id_uidx
+  on public.emails (gmail_message_id) where gmail_message_id is not null;
+
+create table if not exists public.gmail_oauth_tokens (
+  id integer primary key check (id = 1),
+  email text not null,
+  refresh_token text not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.gmail_oauth_tokens enable row level security;
+revoke all on public.gmail_oauth_tokens from anon, authenticated;
+
+create table if not exists public.gmail_oauth_states (
+  state text primary key,
+  created_at timestamptz not null default now()
+);
+alter table public.gmail_oauth_states enable row level security;
+revoke all on public.gmail_oauth_states from anon, authenticated;
