@@ -776,3 +776,47 @@ html body .topbar .toprow .topHeadline::after {
   .hero::before{display:none!important;content:none!important}
 }
 </style>
+
+
+<style id="study-work-japan-single-title-final">
+/* Keep one correctly-cased, static tagline during and after page hydration. */
+html body .topbar .toprow > .topHeadline,
+html body .topbar .toprow > .topHeadline.header-typing,
+html body .topbar .toprow > .topHeadline.header-animated,
+html body .topbar .toprow > .topHeadline.header-typing-only{
+  display:inline-block!important;
+  text-transform:none!important;
+  letter-spacing:.045em!important;
+  animation:none!important;
+  transform:none!important;
+  opacity:1!important;
+  text-shadow:none!important;
+  filter:none!important;
+  border:0!important;
+  padding-right:0!important;
+  overflow:visible!important;
+  white-space:nowrap!important;
+}
+html body .topbar .toprow > .topHeadline::before,
+html body .topbar .toprow > .topHeadline::after{
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+}
+</style>
+<script id="study-work-japan-single-title-normalizer">
+(function(){
+  const phrase="Study & Work in Japan";
+  function normalize(){
+    const el=document.querySelector('.topbar .toprow > .topHeadline[data-content="top_tagline"]');
+    if(!el)return;
+    if(el.textContent.trim()!==phrase)el.textContent=phrase;
+    el.classList.remove("header-typing","header-animated","header-typing-only","isTyping");
+    el.removeAttribute("aria-label");
+  }
+  normalize();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",normalize,{once:true});
+  const observer=new MutationObserver(normalize);
+  observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+})();
+</script>
