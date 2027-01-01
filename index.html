@@ -348,13 +348,6 @@ html body .topbar .toprow .topHeadline::after {
   animation:none !important;
 }
 </style>
-<style id="homepage-logo-no-flash">
-/* Prevent the bundled fallback logo from flashing before the Admin Panel logo is ready. */
-html.logo-config-loading header.nav .brand img,
-html.logo-config-loading footer .footLogo{visibility:hidden!important;opacity:0!important}
-</style>
-<script>document.documentElement.classList.add('logo-config-loading');</script>
-
 </head>
 <body>
 <div class="topbar"><div class="wrap toprow"><span class="topHeadline" data-content="top_tagline">Study &amp; Work in Japan</span><span class="worldClocks" aria-label="Current time in Nepal and Japan"><span><span data-content="nepal_clock_label">🇳🇵 Nepal: </span><time id="nepalClock">--:--:--</time></span><span class="clockDivider">|</span><span><span data-content="japan_clock_label">🇯🇵 Japan: </span><time id="japanClock">--:--:--</time></span></span><span data-content="top_hours">🕘 Sun–Fri: 7:30 AM – 4:30 PM</span></div></div>
@@ -414,9 +407,8 @@ html.logo-config-loading footer .footLogo{visibility:hidden!important;opacity:0!
 </script>
 <script>
 (async function(){
-  const revealConfiguredLogo=()=>document.documentElement.classList.remove('logo-config-loading');
   const cfg=window.EVEREST_SUPABASE||{};
-  if(!cfg.url||!cfg.anonKey){revealConfiguredLogo();return;}
+  if(!cfg.url||!cfg.anonKey) return;
   const sb=window.supabase.createClient(cfg.url,cfg.anonKey);
   try{
     const {data,error}=await sb.from('site_content').select('content').eq('id',1).maybeSingle();
@@ -484,26 +476,15 @@ html.logo-config-loading footer .footLogo{visibility:hidden!important;opacity:0!
     if(c.map_url){const link=document.getElementById('mapLink');if(link)link.href=c.map_url;}
     // Keep the verified institute map embed from the homepage source; ignore stale custom iframe URLs saved in settings.
     if(c.logo_url){
-      // Resolve the Admin Panel logo first; never show the bundled older logo in between.
+      // Load an admin-selected logo before swapping it in, avoiding a visible flash.
       const logoTargets=[...document.querySelectorAll('.brand img,.footLogo')];
       const logoPreloader=new Image();
-      logoPreloader.onload=()=>{
-        logoTargets.forEach(img=>{img.src=c.logo_url;});
-        revealConfiguredLogo();
-      };
-      logoPreloader.onerror=()=>{
-        console.warn('Custom website logo could not be loaded; keeping the default logo.');
-        revealConfiguredLogo();
-      };
+      logoPreloader.onload=()=>logoTargets.forEach(img=>{img.src=c.logo_url;});
+      logoPreloader.onerror=()=>console.warn('Custom website logo could not be loaded; keeping the default logo.');
       logoPreloader.src=c.logo_url;
-      if(logoPreloader.complete){
-        if(logoPreloader.naturalWidth>0){
-          logoTargets.forEach(img=>{img.src=c.logo_url;});
-          revealConfiguredLogo();
-        }else revealConfiguredLogo();
+      if(logoPreloader.complete && logoPreloader.naturalWidth>0){
+        logoTargets.forEach(img=>{img.src=c.logo_url;});
       }
-    }else{
-      revealConfiguredLogo();
     }
     if(c.about_image_url){const img=document.querySelector("#about .logoPanel img");if(img)img.src=c.about_image_url;}
     const heroImage=document.getElementById('heroImage');
@@ -534,7 +515,7 @@ html.logo-config-loading footer .footLogo{visibility:hidden!important;opacity:0!
       const a=[...document.querySelectorAll('a[href^="tel:"]')][1];
       if(a){a.href='tel:'+c.phone2.replace(/\D/g,'');a.textContent=c.phone2;}
     }
-  }catch(e){console.warn('Website content could not be loaded from Supabase:',e.message);revealConfiguredLogo();}
+  }catch(e){console.warn('Website content could not be loaded from Supabase:',e.message);}
   const form=document.getElementById('enquiryForm');
   if(form){
     form.addEventListener('submit',async ev=>{
