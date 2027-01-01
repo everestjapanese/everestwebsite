@@ -279,70 +279,40 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 }
 </style>
 <style id="mobile-hero-floatcard-balance">
+/* Keep the exact desktop plate proportions on mobile; scale both plates
+   uniformly instead of assigning different widths or fixed heights. */
 @media(max-width:680px){
   .heroVisual .fc1,
   .heroVisual .fc2{
-    box-sizing:border-box!important;
-    height:64px!important;
-    min-height:64px!important;
-    max-height:64px!important;
-    padding:9px 11px!important;
-    border-radius:15px!important;
-    display:flex!important;
-    align-items:center!important;
+    width:max-content!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    padding:17px 19px!important;
+    border-radius:18px!important;
+    transform:scale(.78)!important;
   }
   .heroVisual .fc1{
-    width:54%!important;
-    max-width:178px!important;
     left:0!important;
-    flex-direction:column!important;
-    justify-content:center!important;
-    gap:3px!important;
+    top:20px!important;
+    transform-origin:top left!important;
   }
-  .heroVisual .fc1 strong{
-    font-size:12px!important;
-    line-height:1.15!important;
-    white-space:nowrap!important;
-  }
-  .heroVisual .fc1 small{
-    font-size:9px!important;
-    line-height:1.15!important;
-    white-space:nowrap!important;
-  }
+  .heroVisual .fc1 strong{font-size:15px!important;white-space:nowrap!important}
+  .heroVisual .fc1 small{font-size:11px!important;white-space:nowrap!important}
   .heroVisual .fc2{
-    width:82%!important;
-    max-width:264px!important;
-    right:0!important;
-    flex-direction:row!important;
-    justify-content:flex-start!important;
-    gap:8px!important;
+    right:-4px!important;
+    bottom:0!important;
+    gap:12px!important;
     flex-wrap:nowrap!important;
+    transform-origin:bottom right!important;
   }
   .heroVisual .fc2 .roundIcon{
-    width:29px!important;
-    height:29px!important;
-    min-width:29px!important;
-    flex:0 0 29px!important;
-    font-size:15px!important;
+    width:38px!important;height:38px!important;min-width:38px!important;
+    flex:0 0 38px!important;font-size:20px!important;
   }
-  .heroVisual .fc2>div:last-child{
-    min-width:0!important;
-    flex:1 1 auto!important;
-  }
-  .heroVisual .fc2 strong{
-    display:block!important;
-    font-size:clamp(9px,2.9vw,11px)!important;
-    line-height:1.15!important;
-    white-space:nowrap!important;
-    letter-spacing:-.035em!important;
-  }
-  .heroVisual .fc2 small{
-    display:block!important;
-    margin-top:3px!important;
-    font-size:8px!important;
-    line-height:1.15!important;
-    white-space:nowrap!important;
-  }
+  .heroVisual .fc2>div:last-child{min-width:max-content!important;flex:0 0 auto!important}
+  .heroVisual .fc2 strong{font-size:15px!important;line-height:normal!important;white-space:nowrap!important;letter-spacing:normal!important}
+  .heroVisual .fc2 small{font-size:11px!important;line-height:normal!important;white-space:nowrap!important;margin-top:0!important}
 }
 </style>
 </head>
