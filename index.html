@@ -698,3 +698,45 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 }
 </style>
 </body></html>
+
+
+<style id="mobile-hero-desktop-layout">
+@media(max-width:680px){
+  /* Match the desktop hero composition: copy on the left, image on the right. */
+  .heroGrid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+    align-items:center!important;
+    gap:12px!important;
+  }
+  .heroGrid>div:first-child{order:initial!important;min-width:0!important}
+  .heroGrid>.heroVisual{
+    order:initial!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:230px!important;
+    height:230px!important;
+  }
+  .heroVisual>.photo{inset:12px 3px 22px 3px!important;border-radius:20px 55px 20px 20px!important}
+  .heroVisual>.fc1{left:-3px!important;right:auto!important;top:4px!important}
+  .heroVisual>.fc2{left:auto!important;right:-3px!important;bottom:0!important}
+  .heroVisual .floatCard{max-width:calc(100% - 4px)!important;padding:8px 9px!important}
+  .heroVisual .floatCard strong{font-size:10px!important}
+  .heroVisual .floatCard small{font-size:8px!important}
+  .heroVisual .roundIcon{width:24px!important;height:24px!important;font-size:13px!important}
+  .hero h1{font-size:clamp(23px,6.3vw,34px)!important;line-height:1.12!important;letter-spacing:-.04em!important;margin:12px 0!important}
+  .hero .eyebrow{font-size:8px!important;letter-spacing:.04em!important;padding:6px 8px!important}
+  .hero .lead{font-size:11px!important;line-height:1.55!important}
+  .hero .actions{gap:7px!important;margin-top:15px!important}
+  .hero .actions .btn{font-size:10px!important;padding:10px 9px!important;white-space:normal!important}
+  .heroNote{font-size:9px!important;gap:7px!important;margin-top:13px!important}
+  .miniMarks i{width:23px!important;height:23px!important;font-size:8px!important}
+}
+@media(max-width:390px){
+  .heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,.88fr)!important;gap:9px!important}
+  .heroVisual>.heroVisual{min-height:210px!important;height:210px!important}
+  .hero h1{font-size:clamp(21px,6vw,27px)!important}
+  .hero .lead{font-size:10px!important}
+  .hero .actions .btn{font-size:9px!important;padding:9px 7px!important}
+}
+</style>
