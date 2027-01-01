@@ -97,7 +97,7 @@ The repository now includes a Gmail API OAuth and Inbox sync Edge Function.
 2. Configure the OAuth consent screen. Add `everestwaling@gmail.com` as a test user if the app is in Testing mode.
 3. Create an OAuth Client ID with application type **Web application**.
 4. Add this exact Authorized redirect URI:
-   `https://uoqazzvmkorimnqrsxrh.supabase.co/functions/v1/gmail-inbox-sync?mode=callback`
+   `https://uoqazzvmkorimnqrsxrh.supabase.co/functions/v1/gmail-inbox-sync`
 5. Copy the OAuth Client ID and Client Secret. Do not put either value in website files or GitHub.
 
 ### Supabase setup
