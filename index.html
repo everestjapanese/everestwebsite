@@ -6,6 +6,28 @@
 <link rel="icon" type="image/webp" href="assets/everest-logo.webp">
 <link rel="apple-touch-icon" href="assets/everest-logo.webp">
 <style id="critical-header-layout">
+/* Reserve the tagline's final dimensions before the first paint. */
+.topbar .toprow > .topHeadline{
+  display:inline-block!important;
+  width:auto!important;
+  max-width:100%!important;
+  font-size:19px!important;
+  line-height:1.25!important;
+  font-weight:900!important;
+  letter-spacing:.045em!important;
+  text-transform:none!important;
+  white-space:nowrap!important;
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+  scale:1!important;
+}
+@media(max-width:760px){
+  .topbar .toprow > .topHeadline{font-size:17px!important;line-height:1.25!important}
+}
+@media(max-width:390px){
+  .topbar .toprow > .topHeadline{font-size:16px!important}
+}
 /* Keep the header logo at its intended size from the first paint. */
 header.nav{display:flex!important;position:sticky!important;top:0!important;height:86px!important;min-height:86px!important;align-items:center!important;background:#fff!important;z-index:100!important;margin:0!important;padding:0!important}
 header.nav .navinner{width:min(1160px,calc(100% - 44px))!important;height:86px!important;min-height:86px!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important}
