@@ -46,6 +46,8 @@ placeholder="Password" required>
 <div class="layout">
 <nav>
 <button class="secondary" onclick="loadFolder('inbox')">Inbox</button>
+<button class="secondary" onclick="connectGmail()">Connect Gmail</button>
+<button class="secondary" onclick="syncGmail(true)">Sync Gmail now</button>
 <button class="secondary" onclick="loadFolder('sent')">Sent</button>
 <button class="secondary" onclick="compose()">Compose</button>
 <button onclick="logout()">Logout</button>
@@ -120,6 +122,8 @@ async function openApp(user){
   el("account").textContent="Signed in: "+user.email;
   showPage("app");
   await loadFolder("inbox");
+  if(new URLSearchParams(location.search).get("gmail")==="connected"){history.replaceState({}, "", location.pathname);el("notice").textContent="Gmail connected successfully.";}
+  await syncGmail(false);
 }
 
 async function loadFolder(folder){
@@ -151,6 +155,30 @@ async function loadFolder(folder){
     area.append(item);
   });
 }
+
+
+let gmailSyncTimer=null;
+function connectGmail(){
+  const endpoint=URL+"/functions/v1/gmail-inbox-sync?mode=authorize";
+  window.location.href=endpoint;
+}
+async function syncGmail(showStatus=true){
+  const status=el("sendStatus");
+  if(showStatus&&status)status.textContent="Syncing Gmail inbox...";
+  const {data,error}=await db.functions.invoke("gmail-inbox-sync",{body:{}});
+  if(error||data?.error){
+    const message=data?.error||error?.message||"Gmail sync failed.";
+    if(showStatus&&status)status.textContent=message;
+    else console.warn("Gmail inbox sync:",message);
+    return false;
+  }
+  if(currentFolder==="inbox")await loadFolder("inbox");
+  if(showStatus&&status)status.textContent="Gmail synced. "+(data.saved||0)+" messages checked.";
+  return true;
+}
+if(!gmailSyncTimer)gmailSyncTimer=setInterval(()=>{
+  if(!document.hidden&&!el("app").classList.contains("hidden")&&currentFolder==="inbox")syncGmail(false);
+},180000);
 
 function readMail(mail){
   currentMail=mail;
