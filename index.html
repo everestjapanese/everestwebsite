@@ -580,40 +580,7 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 @media(prefers-reduced-motion:reduce){.toprow .topHeadline.header-typing,.toprow .topHeadline.header-animated{animation:none!important;border:0;transform:none}}
 </style>
 
-<script>
-(function(){
-  function startHeaderTyping(){
-    const el=document.querySelector('.toprow .topHeadline[data-content="top_tagline"]');
-    if(!el||el.dataset.headerTypingStarted==="1")return;
-    el.dataset.headerTypingStarted="1";
-    const phrase="STUDY & WORK IN JAPAN";
-    let i=0, deleting=false;
-    el.style.animation="none";
-    el.style.transform="none";
-    el.style.textShadow="none";
-    el.style.border="0";
-    el.style.paddingRight="4px";
-    el.classList.add("header-typing-only");
-    function tick(){
-      if(!deleting){
-        i++;
-        el.textContent=phrase.slice(0,i);
-        if(i>=phrase.length){deleting=true;setTimeout(tick,5000);return;}
-        setTimeout(tick,85);
-      }else{
-        i--;
-        el.textContent=phrase.slice(0,i);
-        if(i<=0){deleting=false;setTimeout(tick,250);return;}
-        setTimeout(tick,38);
-      }
-    }
-    el.textContent="";
-    tick();
-  }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",startHeaderTyping,{once:true});
-  else startHeaderTyping();
-})();
-</script>
+>
 
 
 
@@ -734,6 +701,32 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   });
 })();
 </script>
+
+<style id="study-work-japan-no-animation">
+/* Keep STUDY & WORK IN JAPAN static: no typing, zoom, glow, cursor or transitions. */
+.toprow .topHeadline,
+.toprow .topHeadline.header-typing,
+.toprow .topHeadline.header-animated,
+.toprow .topHeadline.header-typing-only,
+.toprow .topHeadline.isTyping{
+  display:inline-block!important;
+  text-transform:uppercase!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  width:auto!important;
+  opacity:1!important;
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+  border:0!important;
+  padding-right:0!important;
+  will-change:auto!important;
+}
+.toprow .topHeadline::before,
+.toprow .topHeadline::after{content:none!important;animation:none!important;transition:none!important}
+</style>
 </body></html>
 
 
