@@ -90,7 +90,7 @@ async function buildMissingContentFields(){
       homepageKeys.add(key);
       const attr=source.dataset.contentAttr;
       const initial=attr?source.getAttribute(attr):(source.textContent||"").trim();
-      if(!(key in defaults)||!String(defaults[key]||"").trim())defaults[key]=initial||"";
+      defaults[key]=initial||"";
       let field=existingFields.get(key);
       if(!field){
         const wrap=document.createElement("div");
