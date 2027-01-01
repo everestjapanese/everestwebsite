@@ -85,10 +85,11 @@ async function buildMissingContentFields(){
     let added=0;
     sources.forEach(source=>{
       const key=source.dataset.content;
-      if(!key||existing.has(key))return;
+      if(!key)return;
       const attr=source.dataset.contentAttr;
       const initial=attr?source.getAttribute(attr):(source.textContent||"").trim();
       defaults[key]=initial||"";
+      if(existing.has(key))return;
       const wrap=document.createElement("div");
       wrap.className="content-field";
       const label=document.createElement("label");
