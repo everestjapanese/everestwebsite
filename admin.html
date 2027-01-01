@@ -80,49 +80,38 @@ async function buildMissingContentFields(){
     if(!response.ok)throw new Error("Could not inspect homepage fields ("+response.status+").");
     const html=await response.text();
     const parsed=new DOMParser().parseFromString(html,"text/html");
-    const existingFields=new Map([...host.querySelectorAll("[data-content-key]")].map(el=>[el.dataset.contentKey,el]));
+    const existing=new Set([...host.querySelectorAll("[data-content-key]")].map(el=>el.dataset.contentKey));
     const sources=[...parsed.querySelectorAll("[data-content]")];
-    const homepageKeys=new Set();
     let added=0;
     sources.forEach(source=>{
       const key=source.dataset.content;
       if(!key)return;
-      homepageKeys.add(key);
       const attr=source.dataset.contentAttr;
       const initial=attr?source.getAttribute(attr):(source.textContent||"").trim();
       defaults[key]=initial||"";
-      let field=existingFields.get(key);
-      if(!field){
-        const wrap=document.createElement("div");
-        wrap.className="content-field";
-        const label=document.createElement("label");
-        const id="content_"+key;
-        label.htmlFor=id;
-        label.textContent=key.split("_").map(part=>part?part[0].toUpperCase()+part.slice(1):"").join(" ");
-        field=document.createElement("textarea");
-        field.id=id;
-        field.dataset.contentKey=key;
-        field.rows=(initial||"").length>100?3:2;
-        field.style.minHeight=field.rows===3?"85px":"62px";
-        field.style.fontFamily="Arial";
-        field.value=initial||"";
-        wrap.append(label,field);
-        added++;
-      }else{
-        field.dataset.contentKey=key;
-        if(field.dataset.contentAttr)delete field.dataset.contentAttr;
-        if(attr)field.dataset.contentAttr=attr;
-      }
-      host.appendChild(field.closest(".content-field")||field);
-    });
-    // Keep additional management-only fields (for example event gallery details)
-    // after the homepage fields, without losing their existing values.
-    [...existingFields.entries()].forEach(([key,field])=>{
-      if(!homepageKeys.has(key))host.appendChild(field.closest(".content-field")||field);
+      if(existing.has(key))return;
+      const wrap=document.createElement("div");
+      wrap.className="content-field";
+      const label=document.createElement("label");
+      const id="content_"+key;
+      label.htmlFor=id;
+      label.textContent=key.split("_").map(part=>part?part[0].toUpperCase()+part.slice(1):"").join(" ");
+      const field=document.createElement("textarea");
+      field.id=id;
+      field.dataset.contentKey=key;
+      if(attr)field.dataset.contentAttr=attr;
+      field.rows=(initial||"").length>100?3:2;
+      field.style.minHeight=field.rows===3?"85px":"62px";
+      field.style.fontFamily="Arial";
+      field.value=initial||"";
+      wrap.append(label,field);
+      host.appendChild(wrap);
+      existing.add(key);
+      added++;
     });
     const count=host.querySelectorAll("[data-content-key]").length;
     const note=$("contentFieldCount");
-    if(note)note.textContent=count+" editable fields loaded in the same order as the live homepage ("+homepageKeys.size+" homepage items; "+added+" newly added). Search any heading, course, offer, pathway, story, form label, link or footer item below.";
+    if(note)note.textContent=count+" homepage fields checked; blank fields will be hidden automatically ("+added+" additional fields loaded).";
   }catch(error){
     $("saveStatus").textContent="Homepage fields could not be fully loaded: "+error.message;
   }
