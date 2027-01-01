@@ -740,3 +740,30 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   .hero .actions .btn{font-size:9px!important;padding:9px 7px!important}
 }
 </style>
+
+
+<style id="mobile-copyright-tagline-spacing-final">
+@media(max-width:680px){
+  footer .copyright{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    row-gap:12px!important;
+    column-gap:0!important;
+  }
+  footer .copyright>[data-content="copyright_text"]{
+    display:block!important;
+    width:100%!important;
+    margin:0!important;
+    line-height:1.7!important;
+  }
+  footer .copyright>[data-content="footer_tagline"]{
+    display:block!important;
+    width:100%!important;
+    margin:0!important;
+    padding-top:4px!important;
+    line-height:1.7!important;
+  }
+}
+</style>
