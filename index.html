@@ -532,7 +532,7 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
       if(!deleting){
         i++;
         el.textContent=phrase.slice(0,i);
-        if(i>=phrase.length){deleting=true;setTimeout(tick,2000);return;}
+        if(i>=phrase.length){deleting=true;setTimeout(tick,5000);return;}
         setTimeout(tick,85);
       }else{
         i--;
