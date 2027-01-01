@@ -27,6 +27,10 @@ drop policy if exists "Anyone can submit an enquiry" on public.enquiries;
 create policy "Anyone can submit an enquiry" on public.enquiries for insert to anon, authenticated with check (true);
 drop policy if exists "Signed-in admins can read enquiries" on public.enquiries;
 create policy "Signed-in admins can read enquiries" on public.enquiries for select to authenticated using (lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
+drop policy if exists "Signed-in admins can delete enquiries" on public.enquiries;
+create policy "Signed-in admins can delete enquiries"
+on public.enquiries for delete to authenticated
+using (lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
 
 -- Create a PUBLIC bucket called site-assets in Storage (Dashboard > Storage).
 -- Then run the following policies to let admins upload and the public view logos:
