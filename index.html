@@ -315,32 +315,37 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   .heroVisual .fc2 small{font-size:11px!important;line-height:normal!important;white-space:nowrap!important;margin-top:0!important}
 }
 </style>
+
 <style id="study-work-japan-static-final">
-/* Final deterministic override: the topbar headline must never animate or be hidden. */
-.topbar .toprow .topHeadline,
-.topbar .toprow .topHeadline.header-typing,
-.topbar .toprow .topHeadline.header-animated,
-.topbar .toprow .topHeadline.header-typing-only,
-.topbar .toprow .topHeadline.isTyping {
-  display: inline-block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  transform: none !important;
-  animation: none !important;
-  animation-name: none !important;
-  transition: none !important;
-  text-shadow: none !important;
-  filter: none !important;
-  will-change: auto !important;
-  border: 0 !important;
-  padding-right: 0 !important;
+/* Lock the Study & Work in Japan label to a fixed, motion-free size. */
+html body .topbar .toprow .topHeadline,
+html body .topbar .toprow .topHeadline.header-typing,
+html body .topbar .toprow .topHeadline.header-animated,
+html body .topbar .toprow .topHeadline.header-typing-only,
+html body .topbar .toprow .topHeadline.isTyping {
+  display:inline-block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  animation:none !important;
+  animation-name:none !important;
+  transition:none !important;
+  transform:none !important;
+  translate:none !important;
+  rotate:none !important;
+  scale:1 !important;
+  zoom:1 !important;
+  transform-origin:center center !important;
+  will-change:auto !important;
+  text-shadow:none !important;
+  filter:none !important;
+  border:0 !important;
+  padding:0 !important;
 }
-.topbar .toprow .topHeadline::before,
-.topbar .toprow .topHeadline::after {
-  content: none !important;
-  display: none !important;
-  animation: none !important;
-  transition: none !important;
+html body .topbar .toprow .topHeadline::before,
+html body .topbar .toprow .topHeadline::after {
+  content:none !important;
+  display:none !important;
+  animation:none !important;
 }
 </style>
 </head>
@@ -730,34 +735,7 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 })();
 </script>
 
-<style id="study-work-japan-static-final">
-/* Final deterministic override: the topbar headline must never animate or be hidden. */
-.topbar .toprow .topHeadline,
-.topbar .toprow .topHeadline.header-typing,
-.topbar .toprow .topHeadline.header-animated,
-.topbar .toprow .topHeadline.header-typing-only,
-.topbar .toprow .topHeadline.isTyping {
-  display: inline-block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  transform: none !important;
-  animation: none !important;
-  animation-name: none !important;
-  transition: none !important;
-  text-shadow: none !important;
-  filter: none !important;
-  will-change: auto !important;
-  border: 0 !important;
-  padding-right: 0 !important;
-}
-.topbar .toprow .topHeadline::before,
-.topbar .toprow .topHeadline::after {
-  content: none !important;
-  display: none !important;
-  animation: none !important;
-  transition: none !important;
-}
-</style>
+
 </body></html>
 
 
