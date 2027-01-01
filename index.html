@@ -826,6 +826,58 @@ html body .topbar .toprow > .topHeadline::after{
   animation:none!important;
 }
 </style>
+<style id="top-headline-first-paint-lock">
+/* Prevent the topbar tagline from ever painting at its inherited/animated size. */
+html body .topbar .toprow > span.topHeadline,
+html body .topbar .toprow > span.topHeadline.header-typing,
+html body .topbar .toprow > span.topHeadline.header-animated,
+html body .topbar .toprow > span.topHeadline.header-typing-only,
+html body .topbar .toprow > span.topHeadline.isTyping {
+  display:inline-block!important;
+  box-sizing:border-box!important;
+  width:max-content!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  font-family:'DM Sans',sans-serif!important;
+  font-size:19px!important;
+  font-size-adjust:none!important;
+  font-weight:900!important;
+  line-height:1.25!important;
+  letter-spacing:.045em!important;
+  text-transform:none!important;
+  white-space:nowrap!important;
+  opacity:1!important;
+  transform:none!important;
+  translate:none!important;
+  rotate:none!important;
+  scale:1!important;
+  zoom:1!important;
+  animation:none!important;
+  transition:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+  will-change:auto!important;
+}
+@media(max-width:760px){
+  html body .topbar .toprow > span.topHeadline,
+  html body .topbar .toprow > span.topHeadline.header-typing,
+  html body .topbar .toprow > span.topHeadline.header-animated,
+  html body .topbar .toprow > span.topHeadline.header-typing-only,
+  html body .topbar .toprow > span.topHeadline.isTyping {
+    font-size:17px!important;
+  }
+}
+@media(max-width:390px){
+  html body .topbar .toprow > span.topHeadline,
+  html body .topbar .toprow > span.topHeadline.header-typing,
+  html body .topbar .toprow > span.topHeadline.header-animated,
+  html body .topbar .toprow > span.topHeadline.header-typing-only,
+  html body .topbar .toprow > span.topHeadline.isTyping {
+    font-size:16px!important;
+  }
+}
+</style>
 <script id="study-work-japan-single-title-normalizer">
 (function(){
   const phrase="Study & Work in Japan";
