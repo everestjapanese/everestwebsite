@@ -60,7 +60,7 @@ Deno.serve(async req => {
     const clientSecret = env("GOOGLE_CLIENT_SECRET");
     const redirectUri = env("GOOGLE_REDIRECT_URI");
 
-    if (req.method === "GET" && url.searchParams.get("mode") === "callback") {
+    if (req.method === "GET" && url.searchParams.has("code") && url.searchParams.has("state")) {
       const state = url.searchParams.get("state") || "";
       const code = url.searchParams.get("code") || "";
       if (!state || !code) return new Response("Google authorization was not completed.", { status: 400 });
