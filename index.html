@@ -516,21 +516,18 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 
 <script>
 (function(){
-  function startHeaderTyping(){
+  function removeHeaderEffects(){
     const el=document.querySelector('.toprow .topHeadline[data-content="top_tagline"]');
-    if(!el||el.dataset.headerTypingStarted)return;
-    el.dataset.headerTypingStarted="1";
-    const phrase="STUDY & WORK IN JAPAN";
-    let i=0, deleting=false;
-    el.classList.add("header-typing");
-    function tick(){
-      if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=phrase;el.classList.remove("header-typing");return;}
-      if(!deleting){i++;el.textContent=phrase.slice(0,i);if(i>=phrase.length){el.classList.remove("header-typing");el.classList.add("header-animated");return;}setTimeout(tick,85);}
-      else{i--;el.textContent=phrase.slice(0,i);if(i<=0){deleting=false;setTimeout(tick,450);return;}setTimeout(tick,38);}
-    }
-    el.textContent="";tick();
+    if(!el)return;
+    el.classList.remove("header-typing","header-animated");
+    el.style.animation="none";
+    el.style.transform="none";
+    el.style.textShadow="none";
+    el.style.border="0";
+    el.style.paddingRight="0";
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",startHeaderTyping,{once:true});else startHeaderTyping();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",removeHeaderEffects,{once:true});
+  else removeHeaderEffects();
 })();
 </script>
 
@@ -632,6 +629,18 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
 @media(max-width:680px){
   .heroVisual>.fc1{left:0!important;right:auto!important}
   .heroVisual>.fc2{left:auto!important;right:10px!important}
+}
+</style>
+<style id="header-tagline-no-effects">
+.toprow .topHeadline,
+.toprow .topHeadline.header-typing,
+.toprow .topHeadline.header-animated{
+  animation:none!important;
+  transform:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+  border:0!important;
+  padding-right:0!important;
 }
 </style>
 </body></html>
