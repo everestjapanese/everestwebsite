@@ -351,6 +351,17 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
         if(attr) el.setAttribute(attr,v); else if(["hero_title","hero_note","about_link","office_hours_html"].includes(el.dataset.content)) el.innerHTML=v; else el.textContent=v;
       }
     });
+    // Keep the four approved section headings in sync with the requested homepage wording.
+    const approvedHeadings = {
+      about_heading: "A Strong Foundation for Your Japan Journey.",
+      courses_heading: "Courses Designed for Your Next Step",
+      pathways_heading: "Different Goals. One Place to Begin.",
+      process_heading: "Start Learning. Keep Moving Forward."
+    };
+    Object.entries(approvedHeadings).forEach(([key, value]) => {
+      const heading = document.querySelector('[data-content="' + key + '"]');
+      if (heading) heading.textContent = value;
+    });
     // All homepage text and attributes are controlled by the Admin Panel CMS.
 
     const teamSection=document.getElementById("our-team");
