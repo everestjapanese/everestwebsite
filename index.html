@@ -345,6 +345,7 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
     const rawContent=data?.content||{};
     // Normalize legacy Admin Panel wording before it is displayed on the public website.
     const canonicalMigrations={
+      hero_title:{"Learn Japanese.<br><em>Build Your Future</em><br>in Japan.":"Learn Japanese.<br><em>Build your future</em><br>in Japan."},
       about_heading:{"A strong foundation for your Japan journey.":"A Strong Foundation for Your Japan Journey."},
       courses_heading:{"Courses designed for your next step":"Courses Designed for Your Next Step"},
       pathways_heading:{"Different goals. One place to begin.":"Different Goals. One Place to Begin."},
@@ -376,17 +377,6 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
         if(attr) el.setAttribute(attr,v); else if(["hero_title","hero_note","about_link","office_hours_html"].includes(el.dataset.content)) el.innerHTML=v; else el.textContent=v;
       }
     });
-    // Keep the four approved section headings in sync with the requested homepage wording.
-    const approvedHeadings = {
-      about_heading: "A Strong Foundation for Your Japan Journey.",
-      courses_heading: "Courses Designed for Your Next Step",
-      pathways_heading: "Different Goals. One Place to Begin.",
-      process_heading: "Start Learning. Keep Moving Forward."
-    };
-    Object.entries(approvedHeadings).forEach(([key, value]) => {
-      const heading = document.querySelector('[data-content="' + key + '"]');
-      if (heading) heading.textContent = value;
-    });
     // All homepage text and attributes are controlled by the Admin Panel CMS.
 
     const teamSection=document.getElementById("our-team");
@@ -409,7 +399,6 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
       document.querySelector('meta[property="og:description"]')?.setAttribute('content',pageDescription);
       document.querySelector('meta[name="twitter:description"]')?.setAttribute('content',pageDescription);
     }
-    const heroTitle=document.querySelector('[data-content="hero_title"]');if(heroTitle)heroTitle.innerHTML="Learn Japanese.<br><em>Build Your Future</em><br>in Japan.";
     if(c.office_hours_html){const label=document.querySelector('.contactLine [data-content="office_hours_label"]');const el=label&&label.parentElement.querySelector('small');if(el)el.innerHTML=c.office_hours_html;}
     if(c.map_url){const link=document.getElementById('mapLink');if(link)link.href=c.map_url;}
     // Keep the verified institute map embed from the homepage source; ignore stale custom iframe URLs saved in settings.
