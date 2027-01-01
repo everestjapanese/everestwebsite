@@ -9,6 +9,7 @@ FILES
 - supabase-webmail.sql: webmail message table and access policy
 - webmail.html: in-panel email reader, sent folder, compose and reply
 - supabase/functions/send-webmail-email/index.ts: secure Resend sending function
+- supabase/functions/gmail-inbox-sync/index.ts: secure Gmail OAuth connection and Inbox synchronization
 - assets/everest-logo.webp: the logo image you uploaded
 
 IMPORTANT
@@ -85,3 +86,38 @@ The homepage includes three optional student-story slots. They remain hidden unt
 The Admin Panel's **Homepage Text** editor discovers every homepage element marked with `data-content` in `index.html` and creates an editable field automatically. This includes headings, paragraphs, course/pathway/process cards, FAQ text, navigation labels, form labels/placeholders/options, footer labels, student stories, image alt text, selected link destinations, and the Google Maps embed URL. Use the **Find any website content** search field to locate a value, edit it, then click **Save website information**. Keep HTML markup in rich-text fields such as the hero title and office-hours HTML only when you understand the markup.
 
 The **Contact & Links** step remains the place to change official email, phone numbers, address, map link and social media URLs. The **Images & Logo** step is used to upload the logo, homepage hero image and About image. Uploaded images require the public Supabase Storage bucket `site-assets`.
+
+## Gmail Inbox API integration
+
+The repository now includes a Gmail API OAuth and Inbox sync Edge Function.
+
+### One-time Google Cloud setup
+
+1. In Google Cloud Console, create/select a project and enable **Gmail API**.
+2. Configure the OAuth consent screen. Add `everestwaling@gmail.com` as a test user if the app is in Testing mode.
+3. Create an OAuth Client ID with application type **Web application**.
+4. Add this exact Authorized redirect URI:
+   `https://uoqazzvmkorimnqrsxrh.supabase.co/functions/v1/gmail-inbox-sync?mode=callback`
+5. Copy the OAuth Client ID and Client Secret. Do not put either value in website files or GitHub.
+
+### Supabase setup
+
+1. Run the complete updated `supabase-webmail.sql` in Supabase Dashboard → SQL Editor. It adds a unique Gmail message ID and server-only OAuth token/state tables. It does not delete existing mail.
+2. In Supabase Dashboard → Edge Functions → Secrets, set:
+   - `GOOGLE_CLIENT_ID`
+   - `GOOGLE_CLIENT_SECRET`
+   - `GOOGLE_REDIRECT_URI` = the exact redirect URI above
+   - Existing `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`
+3. Deploy the function with JWT verification disabled because Google's OAuth callback is a browser redirect:
+   `supabase functions deploy gmail-inbox-sync --no-verify-jwt`
+   The function independently verifies the signed-in Everest admin account for every Inbox sync request. Never expose the service-role key.
+4. Open `https://everestjapanese.com.np/webmail.html`, sign in as `everestwaling@gmail.com`, and select **Connect Gmail**. Approve read-only Gmail access for that same Google account.
+5. Return to Webmail. Inbox sync runs when Webmail is opened and repeats every 3 minutes while the Webmail page remains open. **Sync Gmail now** runs an immediate sync. This browser-open polling does not run while the Webmail page is closed; scheduled background sync requires a separately configured Supabase Cron/Vault job.
+
+### Scope and safety
+
+- OAuth requests read-only Gmail access (`gmail.readonly`); this integration cannot send, delete, or modify Gmail messages.
+- Only `everestwaling@gmail.com` can trigger synchronization.
+- Refresh tokens and OAuth state are stored in RLS-protected tables with no anon/authenticated table grants; only the Edge Function service role accesses them.
+- Inbox rows are deduplicated by Gmail message ID. Existing Resend Sent mail remains unchanged.
+- If Google shows an unverified-app warning while the OAuth app is in Testing mode, continue only if you recognize the app and the Google account is the institute's authorized account.
