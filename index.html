@@ -344,17 +344,29 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
     if(error) throw error;
     const rawContent=data?.content||{};
     // Normalize legacy Admin Panel wording before it is displayed on the public website.
+    const canonicalMigrations={
+      about_heading:{"A strong foundation for your Japan journey.":"A Strong Foundation for Your Japan Journey."},
+      courses_heading:{"Courses designed for your next step":"Courses Designed for Your Next Step"},
+      pathways_heading:{"Different goals. One place to begin.":"Different Goals. One Place to Begin."},
+      process_heading:{"Start learning. Keep moving forward.":"Start Learning. Keep Moving Forward."},
+      path1_description:{"Build a strong foundation in Japanese and prepare for your next step toward higher education in Japan.":"Build a strong foundation in Japanese and learn about the preparation involved in pursuing further education in Japan."},
+      path2_title:{"Specified Skilled Worker":"Employment for Skill Development (ESD)"},
+      path2_description:{"Prepare your language ability, sector skill knowledge and interview communication for SSW opportunities.":"Prepare your Japanese language skills, sector-specific knowledge, and interview communication skills for Employment for Skill Development (ESD) opportunities."},
+      path3_title:{"Japanese Language Exams":"Specified Skilled Worker (SSW)"},
+      path3_description:{"Prepare your language ability, sector skill knowledge and interview communication for SSW opportunities.":"Prepare your Japanese language skills, sector-specific knowledge, and interview communication skills for Specified Skilled Worker (SSW) opportunities."}
+    };
     const c={};
     Object.entries(rawContent).forEach(([key,value])=>{
-      c[key]=typeof value==="string" ? value
+      if(typeof value!=="string"){c[key]=value;return;}
+      let normalized=value
         .replace(/\bJFT Basic\b/gi,"JFT-Basic")
         .replace(/\bSKILLS\b/g,"SKILL TESTS")
         .replace(/\bphysical classes\b/gi,"in-person classes")
         .replace(/\bphysical class options\b/gi,"in-person class options")
         .replace(/\bPhysical class\b/g,"In-person class")
         .replace(/ESD Program(?:me)?/gi,"ESD Programme")
-        .replace(/© 2026/g,"© 2027")
-        : value;
+        .replace(/© 2026/g,"© 2027");
+      c[key]=canonicalMigrations[key]?.[normalized]??normalized;
     });
     document.querySelectorAll('[data-content]').forEach(el=>{
       const v=(el.dataset.content==="map_embed_url") ? null : c[el.dataset.content];
