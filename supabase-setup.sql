@@ -32,6 +32,12 @@ create policy "Signed-in admins can delete enquiries"
 on public.enquiries for delete to authenticated
 using (lower(coalesce(auth.jwt()->>'email','')) = 'everestwaling@gmail.com');
 
+-- Explicit table privileges are required in addition to the RLS policy above.
+-- Without DELETE privilege, the admin page may show an enquiry again after refresh.
+grant select, insert, delete on table public.enquiries to authenticated;
+grant insert on table public.enquiries to anon;
+grant usage, select on sequence public.enquiries_id_seq to anon, authenticated;
+
 -- Create a PUBLIC bucket called site-assets in Storage (Dashboard > Storage).
 -- Then run the following policies to let admins upload and the public view logos:
 drop policy if exists "Public can view site assets" on storage.objects;
