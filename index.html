@@ -1053,9 +1053,10 @@ html body footer{
 </style>
 
 <style id="mobile-footer-tagline-bottom-space-adjustment">
-/* Reduce only the blue area below the final footer tagline on mobile. */
+/* Keep the mobile footer ending immediately below the final tagline. */
 @media(max-width:680px){
-  html body footer{padding-bottom:4px!important}
+  html body footer{padding-bottom:0!important;margin-bottom:0!important}
+  html body footer>.wrap{padding-bottom:0!important;margin-bottom:0!important}
   html body footer .copyright{padding-bottom:0!important;margin-bottom:0!important}
 }
 </style>
