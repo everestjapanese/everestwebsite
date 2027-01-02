@@ -940,8 +940,9 @@ html body .topbar .toprow > span.topHeadline.isTyping {
   footer .footGrid a{font-size:13px!important;line-height:1.5!important;overflow-wrap:anywhere}
   footer .socialLinks{display:flex!important;flex-wrap:wrap!important;gap:9px!important}
   footer .copyright{padding-bottom:12px!important;margin-top:28px!important}
-  .mobileCta{left:16px!important;right:16px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;z-index:90!important}
-  .mobileCta a{min-height:50px!important;padding:12px 18px!important;font-size:14px!important}
+  .mobileCta{left:18px!important;right:18px!important;bottom:calc(env(safe-area-inset-bottom) + 9px)!important;z-index:90!important;transition:opacity .2s ease,transform .2s ease,visibility .2s ease!important}
+  .mobileCta a{min-height:46px!important;padding:10px 16px!important;font-size:13px!important;border-radius:999px!important}
+  .mobileCta.is-contact-visible{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(12px)!important}
   .mobileCta.is-contact-visible{
     opacity:0!important;visibility:hidden!important;pointer-events:none!important;
     transform:translateY(14px)!important;
@@ -952,19 +953,21 @@ html body .topbar .toprow > span.topHeadline.isTyping {
 (function(){
   function init(){
     const cta=document.querySelector('.mobileCta');
-    const contact=document.querySelector('#contact');
-    if(!cta||!contact)return;
+    const targets=[document.querySelector('.soft#process'),document.querySelector('#contact'),document.querySelector('footer')].filter(Boolean);
+    if(!cta||!targets.length)return;
     const update=()=>{
-      const r=contact.getBoundingClientRect();
-      const visible=r.top<window.innerHeight&&r.bottom>0;
+      const visible=targets.some(el=>{
+        const r=el.getBoundingClientRect();
+        return r.top<window.innerHeight&&r.bottom>0;
+      });
       cta.classList.toggle('is-contact-visible',visible);
     };
     update();
     if('IntersectionObserver' in window){
-      const observer=new IntersectionObserver(entries=>{
-        cta.classList.toggle('is-contact-visible',entries.some(entry=>entry.isIntersecting));
-      },{threshold:0});
-      observer.observe(contact);
+      const observer=new IntersectionObserver(update,{threshold:0});
+      targets.forEach(el=>observer.observe(el));
+      window.addEventListener('scroll',update,{passive:true});
+      window.addEventListener('resize',update);
     }else{
       window.addEventListener('scroll',update,{passive:true});
       window.addEventListener('resize',update);
