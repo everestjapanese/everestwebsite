@@ -941,3 +941,10 @@ html body footer{padding-bottom:0!important;margin-bottom:0!important;background
 html body footer .copyright{padding-bottom:0!important;margin-bottom:0!important}
 @media(max-width:680px){html body footer{padding-bottom:calc(6px + env(safe-area-inset-bottom))!important}html body footer .copyright{padding-bottom:0!important}}
 </style>
+
+<style id="page-bottom-background-fix">
+/* Ensure the document canvas below the final footer edge matches the footer, not white. */
+html{background:#1d214f!important;margin:0!important;padding:0!important}
+html body{background-color:#1d214f!important;margin-bottom:0!important;padding-bottom:0!important}
+html body footer{display:flow-root!important;margin-bottom:0!important}
+</style>
