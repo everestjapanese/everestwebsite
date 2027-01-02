@@ -951,6 +951,26 @@ html body footer{background-color:#1d214f!important}
 html body footer{display:flow-root!important;margin-bottom:0!important}
 </style>
 
+<style id="final-bottom-edge-background-fix">
+/* Match only the outside document canvas at the very bottom to the footer.
+   Keep the page body and FAQ section white. */
+html{
+  background-color:#1d214f!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body{
+  background-color:#fff!important;
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+}
+html body #faq{background-color:#fff!important}
+html body footer{
+  background-color:#1d214f!important;
+  margin-bottom:0!important;
+}
+</style>
+
 <style id="footer-layout-stable-fix">
 /* Restore a consistent footer layout without changing the FAQ or other sections. */
 html body footer{
