@@ -1,17 +1,20 @@
-EVEREST JAPANESE LANGUAGE INSTITUTE — WEBSITE PACKAGE
-=====================================================
+# Everest Japanese Language Institute
 
-FILES
-- index.html: public website
-- admin.html: secure admin login and dashboard
-- supabase-config.js: add your Supabase project URL and anon/public key here
-- supabase-setup.sql: website database tables and admin-only security policies
-- supabase-webmail.sql: webmail message table and access policy
-- webmail.html: in-panel email reader, sent folder, compose and reply
-- supabase/functions/send-webmail-email/index.ts: secure Resend sending function
-- supabase/functions/gmail-inbox-sync/index.ts: secure Gmail OAuth connection and Inbox synchronization
-- assets/everest-logo.webp: the logo image you uploaded
+Official website of Everest Japanese Language Institute.
 
-IMPORTANT
-The admin panel cannot log in or save data until you connect your own Supabase project.
-Do not share your Supabase password or service_role/secret key. The website uses only the anon/public key.
+Website: https://everestjapanese.com.np/
+
+## About
+
+The website shares information about the institute, Japanese language courses, and study and work opportunities in Japan.
+
+## Website Features
+
+- Responsive design for desktop and mobile devices
+- Institute and course information
+- Contact and enquiry form
+- Location and social media links
+
+## Technology
+
+Built with HTML, CSS, and JavaScript.
