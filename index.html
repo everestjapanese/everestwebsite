@@ -1024,3 +1024,26 @@ html body footer .copyright{
   }
 }
 </style>
+
+
+<style id="bottom-white-gap-final-fix">
+/* Paint the empty canvas immediately after the footer in the same navy.
+   This does not recolor the page body or the FAQ section. */
+html body footer{
+  position:relative!important;
+  isolation:isolate;
+  margin-bottom:0!important;
+}
+html body footer::after{
+  content:""!important;
+  position:absolute!important;
+  top:100%!important;
+  left:calc((100vw - 100%) / -2)!important;
+  width:100vw!important;
+  height:160px!important;
+  display:block!important;
+  background:#1d214f!important;
+  pointer-events:none!important;
+  z-index:-1!important;
+}
+</style>
