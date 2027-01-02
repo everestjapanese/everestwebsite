@@ -284,8 +284,6 @@ footer{background:#1d214f;color:#e7e8fa;padding:55px 0 22px}.footGrid{display:gr
   .hero{padding-top:38px!important;padding-bottom:125px!important}
   .heroGrid{padding-bottom:0!important}
   .hero h1{line-height:1.12!important;overflow-wrap:break-word!important}
-  .mobileCta{bottom:max(10px,env(safe-area-inset-bottom))!important;left:12px!important;right:12px!important}
-  .mobileCta a{min-height:54px!important}
 }
 </style>
 
@@ -676,28 +674,6 @@ html body .topbar .toprow .topHeadline::after {
 </style>
 
 
-<style id="mobile-cta-scroll-visibility">
-@media(max-width:680px){
-  .mobileCta{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .25s ease,transform .25s ease,visibility .25s ease!important}
-  .mobileCta.is-visible{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important}
-}
-</style>
-<script>
-(function(){
-  function setupMobileCta(){
-    const cta=document.querySelector('.mobileCta');
-    const hero=document.querySelector('.hero');
-    if(!cta||!hero)return;
-    if(window.matchMedia('(max-width:680px)').matches){
-      const update=()=>cta.classList.toggle('is-visible',hero.getBoundingClientRect().bottom < 90);
-      update();
-      window.addEventListener('scroll',update,{passive:true});
-      window.addEventListener('resize',update);
-    }
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupMobileCta);else setupMobileCta();
-})();
-</script>
 
 <style id="header-tagline-no-effects">
 .toprow .topHeadline,
@@ -941,32 +917,6 @@ html body .topbar .toprow > span.topHeadline.isTyping {
   footer .socialLinks{display:flex!important;flex-wrap:wrap!important;gap:9px!important}
   footer .copyright{padding-bottom:12px!important;margin-top:28px!important}
   /* Compact, centered floating enquiry action: never span the mobile screen. */
-  .mobileCta{
-    position:fixed!important;
-    left:50%!important;
-    right:auto!important;
-    width:min(184px,calc(100vw - 40px))!important;
-    margin-left: max(-92px, calc((40px - 100vw)/2))!important;
-    bottom:calc(env(safe-area-inset-bottom) + 10px)!important;
-    z-index:90!important;
-    transition:opacity .2s ease,transform .2s ease,visibility .2s ease!important;
-  }
-  .mobileCta a{
-    display:flex!important;
-    width:100%!important;
-    min-height:40px!important;
-    height:40px!important;
-    box-sizing:border-box!important;
-    padding:7px 12px!important;
-    font-size:12px!important;
-    line-height:1.2!important;
-    border-radius:999px!important;
-    box-shadow:0 6px 18px rgba(32,36,91,.18)!important;
-  }
-  .mobileCta.is-contact-visible{
-    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
-    transform:translateY(12px)!important;
-  }
 }
 </style>
 <script id="mobile-cta-contact-visibility">
@@ -992,51 +942,59 @@ html body .topbar .toprow > span.topHeadline.isTyping {
 })();
 </script>
 
-<!-- Mobile floating enquiry button: compact sizing and overlap guard -->
-<style id="mobile-floating-cta-final-fix">
-@media (max-width:680px){
+
+<!-- Single mobile floating enquiry control; suppressed whenever another enquiry action is visible. -->
+<style id="mobile-cta-single-source">
+@media(max-width:680px){
   .mobileCta{
-    display:block!important;
-    position:fixed!important;
-    left:50%!important;
-    right:auto!important;
+    display:block!important;position:fixed!important;left:50%!important;right:auto!important;
     width:min(164px,calc(100vw - 40px))!important;
     margin-left:max(-82px,calc((40px - 100vw)/2))!important;
-    bottom:calc(env(safe-area-inset-bottom) + 12px)!important;
-    z-index:90!important;
+    bottom:calc(env(safe-area-inset-bottom) + 12px)!important;z-index:90!important;
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+    transform:translateY(10px)!important;
+    transition:opacity .2s ease,transform .2s ease,visibility .2s ease!important;
+  }
+  .mobileCta.is-visible{
+    opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important;
   }
   .mobileCta a{
-    width:100%!important;
-    height:42px!important;
-    min-height:42px!important;
-    padding:8px 10px!important;
-    font-size:12px!important;
-    line-height:1.2!important;
-    white-space:nowrap!important;
-    box-sizing:border-box!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;height:42px!important;min-height:42px!important;box-sizing:border-box!important;
+    padding:8px 10px!important;font-size:12px!important;line-height:1.2!important;
+    white-space:nowrap!important;border-radius:999px!important;
   }
 }
+@media(min-width:681px){.mobileCta{display:none!important}}
 </style>
-<script id="mobile-floating-cta-overlap-guard">
+<script id="mobile-cta-single-visibility-controller">
 (function(){
   function init(){
     const cta=document.querySelector('.mobileCta');
-    if(!cta)return;
-    const selectors=['#process','#contact','footer'];
-    const targets=selectors.map(s=>document.querySelector(s)).filter(Boolean);
-    if(!window.matchMedia('(max-width:680px)').matches)return;
-    let ticking=false;
+    const hero=document.querySelector('.hero');
+    if(!cta||!hero||!window.matchMedia('(max-width:680px)').matches)return;
+    const otherActions=Array.from(document.querySelectorAll('a[href="#contact"]'))
+      .filter(el=>!el.closest('.mobileCta')&&!el.classList.contains('navCta'));
     function update(){
-      ticking=false;
-      const h=window.innerHeight;
-      const hide=targets.some((el,index)=>{
+      const heroPassed=hero.getBoundingClientRect().bottom<80;
+      const anotherActionVisible=otherActions.some(el=>{
         const r=el.getBoundingClientRect();
-        if(index===2 || index===1) return r.top<h && r.bottom>0;
-        return r.top<h-12 && r.bottom>h-170;
+        return r.height>0&&r.bottom>8&&r.top<window.innerHeight-8;
       });
-      cta.classList.toggle('is-contact-visible',hide);
+      const contactOrFooterVisible=['#contact','footer'].some(sel=>{
+        const el=document.querySelector(sel);
+        if(!el)return false;
+        const r=el.getBoundingClientRect();
+        return r.top<window.innerHeight-8&&r.bottom>8;
+      });
+      cta.classList.toggle('is-visible',heroPassed&&!anotherActionVisible&&!contactOrFooterVisible);
     }
-    function onScroll(){if(!ticking){ticking=true;window.requestAnimationFrame(update);}}
+    let scheduled=false;
+    function onScroll(){
+      if(scheduled)return;
+      scheduled=true;
+      requestAnimationFrame(()=>{scheduled=false;update();});
+    }
     update();
     window.addEventListener('scroll',onScroll,{passive:true});
     window.addEventListener('resize',update);
