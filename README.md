@@ -1,9 +1,3 @@
-# Everest Japanese Language Institute
-
-Official website of Everest Japanese Language Institute.
-
-Website: https://everestjapanese.com.np/
-
 ## About
 
 The website shares information about the institute, Japanese language courses, and study and work opportunities in Japan.
