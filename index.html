@@ -919,30 +919,6 @@ html body .topbar .toprow > span.topHeadline.isTyping {
   /* Compact, centered floating enquiry action: never span the mobile screen. */
 }
 </style>
-<script id="mobile-cta-contact-visibility">
-(function(){
-  function init(){
-    const cta=document.querySelector('.mobileCta');
-    const targets=['#process','#contact','footer'].map(selector=>document.querySelector(selector)).filter(Boolean);
-    if(!cta||!targets.length)return;
-    const update=()=>{
-      const overlaps=targets.some(el=>{
-        const r=el.getBoundingClientRect();
-        return r.top<window.innerHeight-24&&r.bottom>window.innerHeight-90;
-      });
-      cta.classList.toggle('is-contact-visible',overlaps);
-    };
-    update();
-    window.addEventListener('scroll',update,{passive:true});
-    window.addEventListener('resize',update);
-    window.addEventListener('orientationchange',update);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
-  else init();
-})();
-</script>
-
-
 <!-- Single mobile floating enquiry control; suppressed whenever another enquiry action is visible. -->
 <style id="mobile-cta-single-source">
 @media(max-width:680px){
@@ -973,13 +949,16 @@ html body .topbar .toprow > span.topHeadline.isTyping {
     const cta=document.querySelector('.mobileCta');
     const hero=document.querySelector('.hero');
     if(!cta||!hero||!window.matchMedia('(max-width:680px)').matches)return;
-    const otherActions=Array.from(document.querySelectorAll('a[href="#contact"]'))
+    const otherActions=Array.from(document.querySelectorAll('a.btn, a.more, a[href="#contact"]'))
       .filter(el=>!el.closest('.mobileCta')&&!el.classList.contains('navCta'));
     function update(){
       const heroPassed=hero.getBoundingClientRect().bottom<80;
       const anotherActionVisible=otherActions.some(el=>{
         const r=el.getBoundingClientRect();
-        return r.height>0&&r.bottom>8&&r.top<window.innerHeight-8;
+        const style=window.getComputedStyle(el);
+        const label=(el.textContent||'').trim();
+        return label.length>0&&style.display!=='none'&&style.visibility!=='hidden'&&
+          r.width>0&&r.height>0&&r.bottom>8&&r.top<window.innerHeight-8;
       });
       const contactOrFooterVisible=['#contact','footer'].some(sel=>{
         const el=document.querySelector(sel);
