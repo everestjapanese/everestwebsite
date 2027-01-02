@@ -991,3 +991,58 @@ html body .topbar .toprow > span.topHeadline.isTyping {
   else init();
 })();
 </script>
+
+<!-- Mobile floating enquiry button: compact sizing and overlap guard -->
+<style id="mobile-floating-cta-final-fix">
+@media (max-width:680px){
+  .mobileCta{
+    display:block!important;
+    position:fixed!important;
+    left:50%!important;
+    right:auto!important;
+    width:min(164px,calc(100vw - 40px))!important;
+    margin-left:max(-82px,calc((40px - 100vw)/2))!important;
+    bottom:calc(env(safe-area-inset-bottom) + 12px)!important;
+    z-index:90!important;
+  }
+  .mobileCta a{
+    width:100%!important;
+    height:42px!important;
+    min-height:42px!important;
+    padding:8px 10px!important;
+    font-size:12px!important;
+    line-height:1.2!important;
+    white-space:nowrap!important;
+    box-sizing:border-box!important;
+  }
+}
+</style>
+<script id="mobile-floating-cta-overlap-guard">
+(function(){
+  function init(){
+    const cta=document.querySelector('.mobileCta');
+    if(!cta)return;
+    const selectors=['#process','#contact','footer'];
+    const targets=selectors.map(s=>document.querySelector(s)).filter(Boolean);
+    if(!window.matchMedia('(max-width:680px)').matches)return;
+    let ticking=false;
+    function update(){
+      ticking=false;
+      const h=window.innerHeight;
+      const hide=targets.some((el,index)=>{
+        const r=el.getBoundingClientRect();
+        if(index===2 || index===1) return r.top<h && r.bottom>0;
+        return r.top<h-12 && r.bottom>h-170;
+      });
+      cta.classList.toggle('is-contact-visible',hide);
+    }
+    function onScroll(){if(!ticking){ticking=true;window.requestAnimationFrame(update);}}
+    update();
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',update);
+    window.addEventListener('orientationchange',update);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
