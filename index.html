@@ -950,3 +950,57 @@ html body #faq{background:#fff!important}
 html body footer{background-color:#1d214f!important}
 html body footer{display:flow-root!important;margin-bottom:0!important}
 </style>
+
+<style id="footer-layout-stable-fix">
+/* Restore a consistent footer layout without changing the FAQ or other sections. */
+html body footer{
+  display:block!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  color:#e7e8fa!important;
+  background:#1d214f!important;
+  padding:48px 0 22px!important;
+  margin:0!important;
+}
+html body footer>.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+html body footer .footGrid{
+  display:grid!important;
+  grid-template-columns:1.4fr 1fr 1fr 1fr!important;
+  align-items:start!important;
+  gap:30px!important;
+  width:100%!important;
+}
+html body footer .footGrid>div{min-width:0!important}
+html body footer .footLogo{width:190px!important;max-width:100%!important;height:auto!important}
+html body footer .footGrid a{color:#c9cbea!important;overflow-wrap:anywhere}
+html body footer .footGrid a:hover{color:#fff!important}
+html body footer .socialLinks{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:12px!important;margin-top:20px!important}
+html body footer .socialLinks a{display:inline-flex!important;align-items:center!important;margin:0!important}
+html body footer .copyright{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;
+  flex-wrap:wrap!important;gap:10px 18px!important;
+  margin:28px 0 0!important;padding:18px 0 0!important;
+  border-top:1px solid rgba(255,255,255,.13)!important;
+  color:#aeb2d5!important;
+}
+@media(max-width:900px){
+  html body footer .footGrid{grid-template-columns:1fr 1fr!important;gap:26px 22px!important}
+}
+@media(max-width:680px){
+  html body footer{padding:36px 0 18px!important}
+  html body footer>.wrap{width:calc(100% - 34px)!important}
+  html body footer .footGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px 16px!important}
+  html body footer .footGrid>div:first-child{grid-column:1/-1!important}
+  html body footer .footGrid>div:nth-child(4){grid-column:1/-1!important}
+  html body footer .footLogo{width:165px!important}
+  html body footer .footGrid h4{font-size:13px!important;margin-bottom:12px!important}
+  html body footer .footGrid a{font-size:12px!important;line-height:1.55!important;margin:9px 0!important}
+  html body footer .footGrid p{font-size:12px!important;line-height:1.7!important}
+  html body footer .socialLinks{gap:12px!important;margin-top:16px!important}
+  html body footer .copyright{
+    flex-direction:column!important;align-items:flex-start!important;
+    gap:7px!important;margin-top:22px!important;padding-top:15px!important;
+    line-height:1.6!important;
+  }
+}
+</style>
