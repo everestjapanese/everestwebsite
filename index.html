@@ -742,6 +742,24 @@ html body .topbar .toprow .topHeadline::after {
 #contact .mapPanel{margin-bottom:0!important}
 @media(max-width:680px){#contact{padding-bottom:0!important}}
 </style>
+
+<style id="mobile-sticky-enquire-button">
+@media(max-width:680px){
+  body{padding-bottom:78px!important}
+  .mobileStickyEnquire{
+    display:flex!important;position:fixed!important;z-index:9999!important;
+    left:50%!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;
+    transform:translateX(-50%)!important;width:min( calc(100% - 32px), 440px)!important;
+    min-height:50px!important;align-items:center!important;justify-content:center!important;
+    gap:8px!important;padding:13px 22px!important;border:0!important;border-radius:999px!important;
+    background:linear-gradient(110deg,#303b91,#713b9b,#d41491)!important;
+    color:#fff!important;font:800 15px/1.2 Manrope,Arial,sans-serif!important;
+    text-decoration:none!important;box-shadow:0 7px 24px rgba(35,32,91,.28)!important;
+  }
+}
+@media(min-width:681px){.mobileStickyEnquire{display:none!important}}
+</style>
+<a class="mobileStickyEnquire" href="#contact" aria-label="Enquire Now">Enquire Now ↗</a>
 </body></html>
 
 
