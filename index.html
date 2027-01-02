@@ -940,12 +940,32 @@ html body .topbar .toprow > span.topHeadline.isTyping {
   footer .footGrid a{font-size:13px!important;line-height:1.5!important;overflow-wrap:anywhere}
   footer .socialLinks{display:flex!important;flex-wrap:wrap!important;gap:9px!important}
   footer .copyright{padding-bottom:12px!important;margin-top:28px!important}
-  .mobileCta{left:18px!important;right:18px!important;bottom:calc(env(safe-area-inset-bottom) + 9px)!important;z-index:90!important;transition:opacity .2s ease,transform .2s ease,visibility .2s ease!important}
-  .mobileCta a{min-height:46px!important;padding:10px 16px!important;font-size:13px!important;border-radius:999px!important}
-  .mobileCta.is-contact-visible{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(12px)!important}
+  /* Compact, centered floating enquiry action: never span the mobile screen. */
+  .mobileCta{
+    position:fixed!important;
+    left:50%!important;
+    right:auto!important;
+    width:min(184px,calc(100vw - 40px))!important;
+    margin-left: max(-92px, calc((40px - 100vw)/2))!important;
+    bottom:calc(env(safe-area-inset-bottom) + 10px)!important;
+    z-index:90!important;
+    transition:opacity .2s ease,transform .2s ease,visibility .2s ease!important;
+  }
+  .mobileCta a{
+    display:flex!important;
+    width:100%!important;
+    min-height:40px!important;
+    height:40px!important;
+    box-sizing:border-box!important;
+    padding:7px 12px!important;
+    font-size:12px!important;
+    line-height:1.2!important;
+    border-radius:999px!important;
+    box-shadow:0 6px 18px rgba(32,36,91,.18)!important;
+  }
   .mobileCta.is-contact-visible{
     opacity:0!important;visibility:hidden!important;pointer-events:none!important;
-    transform:translateY(14px)!important;
+    transform:translateY(12px)!important;
   }
 }
 </style>
@@ -953,25 +973,19 @@ html body .topbar .toprow > span.topHeadline.isTyping {
 (function(){
   function init(){
     const cta=document.querySelector('.mobileCta');
-    const targets=[document.querySelector('.soft#process'),document.querySelector('#contact'),document.querySelector('footer')].filter(Boolean);
+    const targets=['#process','#contact','footer'].map(selector=>document.querySelector(selector)).filter(Boolean);
     if(!cta||!targets.length)return;
     const update=()=>{
-      const visible=targets.some(el=>{
+      const overlaps=targets.some(el=>{
         const r=el.getBoundingClientRect();
-        return r.top<window.innerHeight&&r.bottom>0;
+        return r.top<window.innerHeight-24&&r.bottom>window.innerHeight-90;
       });
-      cta.classList.toggle('is-contact-visible',visible);
+      cta.classList.toggle('is-contact-visible',overlaps);
     };
     update();
-    if('IntersectionObserver' in window){
-      const observer=new IntersectionObserver(update,{threshold:0});
-      targets.forEach(el=>observer.observe(el));
-      window.addEventListener('scroll',update,{passive:true});
-      window.addEventListener('resize',update);
-    }else{
-      window.addEventListener('scroll',update,{passive:true});
-      window.addEventListener('resize',update);
-    }
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    window.addEventListener('orientationchange',update);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
